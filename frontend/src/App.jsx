@@ -168,9 +168,21 @@ export default function App() {
       setSyncMeta(meta);
       if (!silent) toast(`Offline DB synced: ${bundle.alert_count} CDSCO alerts (${bundle.coverage_from} → ${bundle.coverage_to}).`);
     } catch {
-      const existing = await getSyncMeta();
-      setSyncMeta(existing);
-      if (!silent) toast('Unable to reach server — using cached offline ledger.', 'warn');
+      let meta = await getSyncMeta();
+      if (!meta || !meta.alert_count) {
+        try {
+          const seedRes = await fetch('/offline-seed.json');
+          if (seedRes.ok) {
+            const seedBundle = await seedRes.json();
+            await saveSyncBundle(seedBundle);
+            meta = await getSyncMeta();
+          }
+        } catch {
+          // ignore if offline-seed.json unavailable
+        }
+      }
+      setSyncMeta(meta);
+      if (!silent) toast('Using bundled offline CDSCO ledger in IndexedDB.', 'warn');
     }
   }, [toast]);
 

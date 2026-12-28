@@ -43,6 +43,19 @@ export function LoginPage({ onLogin, onEnterOfflineGuest }) {
       localStorage.setItem('meditrace_user', JSON.stringify(res.user));
       onLogin(res.user);
     } catch (err) {
+      const demoMatch = ROLE_OPTIONS.find((o) => o.email.toLowerCase() === email.trim().toLowerCase() && o.id === role);
+      if (demoMatch && password === 'demo123' && !err.status) {
+        const offlineUser = {
+          id: 0,
+          full_name: `${demoMatch.label} (Static Demo)`,
+          email: demoMatch.email,
+          role: demoMatch.id,
+          offlineGuest: true,
+        };
+        localStorage.setItem('meditrace_user', JSON.stringify(offlineUser));
+        onLogin(offlineUser);
+        return;
+      }
       setError(err.message || 'Could not sign in. Check backend server or try offline mode.');
     } finally {
       setBusy(false);
