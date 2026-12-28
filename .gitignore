@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+backend/.keys/
+*.pem
+*.key
+
+# Local runtime databases & uploads
+backend/meditrace.db
+backend/meditrace.db-*
+backend/uploads/
+*.sqlite3
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
