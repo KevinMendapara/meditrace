@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-28T14:43:53.807514Z",
+  "pdf_count": 16,
+  "duplicate_files_skipped": 1,
+  "raw_records_extracted": 594,
+  "unique_records": 591,
+  "duplicate_rows_flagged": 4,
+  "revised_alerts": 1,
+  "months_covered": [
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06"
+  ],
+  "files": [
+    {
+      "file": "CDSCO NSQ june25.pdf",
+      "sha256": "e4d55f085dcfb29bb808c55ddd89a374c1f256c4a620af95a2c50144ce410509",
+      "duplicate_file": false,
+      "pages": 6,
+      "records": 55,
+      "alert_type": "NSQ_CENTRAL",
+      "reporting_month": "2025-06",
+      "reporting_label": "June 2025"
+    },
+    {
+      "file": "List of Drugs, Medical Devices, Vaccine and Cosmetics declared as Spurious for the Month of November– 2024.pdf",
+      "sha256": "e1951ead85b45629e9471b04c1a571e4b8a76be4aa2e4bf900235fc2c62f16fd",
+      "duplicate_file": false,
+      "pages": 2,
+      "records": 2,
+      "alert_type": "SPURIOUS",
+      "reporting_month": "2024-11",
+      "reporting_label": "November 2024"
+    },
+    {
+      "file": "List of spurious Drugs June-2025.pdf",
+      "sha256": "7ddd0c43d13b56f76ed1a4097c992a963e71f45430c52f25429d389c28c85e0b",
+      "duplicate_file": false,
+      "pages": 2,
+      "records": 4,
+      "alert_type": "SPURIOUS",
+      "reporting_month": "2025-06",
+      "reporting_label": "June 2025"
+    },
+    {
+      "file": "md Vaccine and Cosmetics declared as Spurious for the Month of May-2025.pdf",
+      "sha256": "8b0877f57cee6fd2e9ea7174be7124250dd565daaccb03d6116fc9c4d7aea15b",
+      "duplicate_file": false,
+      "pages": 2,
+      "records": 2,
+      "alert_type": "SPURIOUS",
+      "reporting_month": "2025-05",
+      "reporting_label": "May 2025"
+    },
+    {
+      "file": "mdmar25.pdf",
+      "sha256": "34d18af4c554787c9453ba804dad871ce9b139b7c08df54cdce3ebed8fd4c18d",
+      "duplicate_file": false,
+      "pages": 1,
+      "records": 1,
+      "alert_type": "SPURIOUS",
+      "reporting_month": "2025-03",
+      "reporting_label": "March 2025"
+    },
+    {
+      "file": "NSQ ALERT FOR THE MONTH OF Feb-2025 (1).pdf",
+      "sha256": "167371d7ead3be9724f89f9714e2e5a7ac7a06e9303704edd6d37e4bada50064",
+      "duplicate_file": false,
+      "pages": 6,
+      "records": 47,
+      "alert_type": "NSQ_CENTRAL",
+      "reporting_month": "2025-02",
+      "reporting_label": "February 2025"
+    },
+    {
+      "file": "NSQ ALERT FOR THE MONTH OF Feb-2025.pdf",
+      "sha256": "167371d7ead3be9724f89f9714e2e5a7ac7a06e9303704edd6d37e4bada50064",
+      "duplicate_file": true,
+      "pages": 0,
+      "records": 0,
+      "alert_type": "NSQ_CENTRAL",
+      "reporting_month": "2025-02",
+      "reporting_label": "February 2025"
+    },
+    {
+      "file": "NSQ ALERT FOR THE MONTH OF JANUARY-2025.pdf",
+      "sha256": "2507e55b9aeac5d2ea2ad74675ee99a01d37f37ab6bb283430b6351b5296497f",
+      "duplicate_file": false,
+      "pages": 10,
+      "records": 52,
+      "alert_type": "NSQ_CENTRAL",
+      "reporting_month": "2025-01",
+      "reporting_label": "January 2025"
+    },
+    {
+      "file": "NSQ ALERT MAY-2025.pdf",
+      "sha256": "ea2b9aecce6dcd1073c83dcaa661b87265c648e1096036b9e53f12cb6f727b2a",
+      "duplicate_file": false,
+      "pages": 7,
+      "records": 58,
+      "alert_type": "NSQ_CENTRAL",
+      "reporting_month": "2025-05",
+      "reporting_label": "May 2025"
+    },
+    {
+      "file": "Revisealert May-2025.pdf",
+      "sha256": "0ba4117374cfb2bb778fdc80191c2c352dcc3eb755734adff3437de232d60ff0",
+      "duplicate_file": false,
+      "pages": 1,
+      "records": 1,
+      "alert_type": "REVISED_ALERT",
+      "reporting_month": "2025-05",
+      "reporting_label": "May 2025"
+    },
+    {
+      "file": "Stat2025.pdf",
+      "sha256": "13936dbae6b67edb4834d620dd02e0fa45fb086bc6521420d40262d7ccbc97b5",
+      "duplicate_file": false,
+      "pages": 9,
+      "records": 60,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2025-03",
+      "reporting_label": "March 2025"
+    },
+    {
+      "file": "STATE NSQ  June -2025.pdf",
+      "sha256": "43de100540526f71bd7555afeecb84ffc64c308e1a564d37c91e0446c2b307c3",
+      "duplicate_file": false,
+      "pages": 15,
+      "records": 130,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2025-06",
+      "reporting_label": "June 2025"
+    },
+    {
+      "file": "STATE NSQ ALERT FOR THE MONTH OF DEC-2024. (2).pdf",
+      "sha256": "e86b0d9dcffe66f624447322efec9c24d591abb7a53312a350d4888855e25bf5",
+      "duplicate_file": false,
+      "pages": 18,
+      "records": 8,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2024-12",
+      "reporting_label": "December 2024"
+    },
+    {
+      "file": "STATE NSQ ALERT FOR THE MONTH OF JANUARY-2025.pdf",
+      "sha256": "db4fd6b5eb485d04d4c879e3f9f9d22f0b58f6fc0c1fd4732cf26da0b01be7aa",
+      "duplicate_file": false,
+      "pages": 22,
+      "records": 23,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2025-01",
+      "reporting_label": "January 2025"
+    },
+    {
+      "file": "STATE NSQ MAY-2025.pdf",
+      "sha256": "86f85691de1bcac94c6f2d88e570782f32419314f9ee80c0ff812ca353cc0a7d",
+      "duplicate_file": false,
+      "pages": 19,
+      "records": 128,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2025-05",
+      "reporting_label": "May 2025"
+    },
+    {
+      "file": "stnsqapr25.pdf",
+      "sha256": "4008fb24706217375e0205f11221fe9981552979baf8c3d9e8ab9715157ffb93",
+      "duplicate_file": false,
+      "pages": 22,
+      "records": 23,
+      "alert_type": "NSQ_STATE",
+      "reporting_month": "2025-04",
+      "reporting_label": "April 2025"
+    }
+  ]
+}

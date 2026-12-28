@@ -1,0 +1,12 @@
+{
+  "notice": "All records below are fictional prototype checks. Not official CDSCO data.",
+  "listed_failing_batches": [
+    {"product_name":"Cefarin 500","manufacturer":"Northstar Remedies","batch_number":"CF24019","expected_alert_status":"MATCH"},
+    {"product_name":"Glycora 5","manufacturer":"Asterion Labs","batch_number":"GL24007","expected_alert_status":"MATCH"}
+  ],
+  "not_listed_examples": [
+    {"product_name":"Cefarin 500","manufacturer":"Northstar Remedies","batch_number":"CF99001","expected_alert_status":"NOT LISTED"},
+    {"product_name":"Glycora 5","manufacturer":"Asterion Labs","batch_number":"GL88002","expected_alert_status":"NOT LISTED"},
+    {"product_name":"Cardiwell 20","manufacturer":"Sapphire Therapeutics","batch_number":"CW77003","expected_alert_status":"NOT LISTED"}
+  ]
+}

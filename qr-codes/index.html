@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MediTrace — Printable Demo & Offline Test QR Codes</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #F5F7FA; color: #0F172A; margin: 0; padding: 28px; }
+    header { max-width: 1100px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid #087F78; padding-bottom: 14px; }
+    h1 { margin: 0; color: #087F78; font-size: 26px; }
+    .sub { font-size: 13px; color: #475569; margin-top: 4px; }
+    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; text-align: center; break-inside: avoid; }
+    .cat { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #087F78; }
+    h3 { font-size: 14px; margin: 6px 0 10px; }
+    img { width: 190px; height: 190px; margin: 6px auto 10px; display: block; border: 1px solid #F1F5F9; border-radius: 8px; }
+    .meta { font-size: 12px; color: #334155; margin: 2px 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0 8px; }
+    .badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .note { font-size: 11px; color: #64748B; line-height: 1.45; margin: 0; }
+    .print-btn { background: #087F78; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    footer { max-width: 1100px; margin: 24px auto 0; font-size: 12px; color: #64748B; text-align: center; }
+    @media print { .print-btn { display: none; } body { background: #fff; padding: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>MediTrace Printable QR Test Pack</h1>
+      <div class="sub">INCURSION 2027 · Track FH-2 Health · Includes valid, invalid, expired, recalled, duplicate, and real CDSCO failing batches.</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print QR Sheet</button>
+  </header>
+  <div class="grid">
+                <div class="card">
+                  <div class="cat">Demo Kit · Non-Listed Pack #1</div>
+                  <h3>Valid Manufacturer Record (Signed Ed25519)</h3>
+                  <img src="01_valid_manufacturer_record.png" alt="Valid Manufacturer Record (Signed Ed25519)" />
+                  <div class="meta"><b>Batch:</b> CF25071</div>
+                  <div class="meta"><b>Product:</b> Cefarin</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#087F7818;color:#087F78">MANUFACTURER RECORD VERIFIED</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Demo pack — signed Ed25519 identifier; proves code integrity only, not physical safety.</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Security Test</div>
+                  <h3>Invalid / Tampered Package Identifier</h3>
+                  <img src="02_tampered_invalid_signature.png" alt="Invalid / Tampered Package Identifier" />
+                  <div class="meta"><b>Batch:</b> CF25071</div>
+                  <div class="meta"><b>Product:</b> Cefarin</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#DC262618;color:#DC2626">SUSPICIOUS PACKAGE</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Ed25519 signature bytes altered — verifier must reject signature immediately.</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Demo Kit · Non-Listed Pack #2</div>
+                  <h3>Expired Medicine (Signed)</h3>
+                  <img src="03_expired_medicine.png" alt="Expired Medicine (Signed)" />
+                  <div class="meta"><b>Batch:</b> CF24001-EXP</div>
+                  <div class="meta"><b>Product:</b> Pyrocalm</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#D9770618;color:#D97706">EXPIRED</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Expiry date has passed — flagged EXPIRED even with valid manufacturer signature.</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Offline Demo · Listed Pack #1</div>
+                  <h3>Listed Failing Batch #1 (Spurious)</h3>
+                  <img src="04_listed_cdsco_spurious.png" alt="Listed Failing Batch #1 (Spurious)" />
+                  <div class="meta"><b>Batch:</b> 24460967</div>
+                  <div class="meta"><b>Product:</b> Cefixime Tablets IP (TAXIM-O 200 TABLETS)</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#DC262618;color:#DC2626">SUSPICIOUS PACKAGE</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">MATCH</span>
+                  </div>
+                  <p class="note">Real CDSCO PDF extract: List of spurious Drugs June-2025.pdf p.1 (June 2025).</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Offline Demo · Listed Pack #2</div>
+                  <h3>Listed Failing Batch #2 (NSQ Central)</h3>
+                  <img src="05_listed_cdsco_nsq.png" alt="Listed Failing Batch #2 (NSQ Central)" />
+                  <div class="meta"><b>Batch:</b> 1-3098</div>
+                  <div class="meta"><b>Product:</b> Dextrose Injection I.P. 5%w/v (D5)</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#DC262618;color:#DC2626">SUSPICIOUS PACKAGE</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">MATCH</span>
+                  </div>
+                  <p class="note">Real CDSCO PDF extract: CDSCO NSQ june25.pdf p.1 (June 2025).</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Recall Workflow Test</div>
+                  <h3>Manufacturer Active Recall</h3>
+                  <img src="06_recalled_batch.png" alt="Manufacturer Active Recall" />
+                  <div class="meta"><b>Batch:</b> PG25019-RCL</div>
+                  <div class="meta"><b>Product:</b> Pantogard</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#DC262618;color:#DC2626">SUSPICIOUS PACKAGE</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Demo recall RCL-DEMO-2026-01 active — triggers alert even when not in CDSCO PDF ledger.</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Anti-Cloning Test</div>
+                  <h3>Suspicious / Repeated Serial Scan Test</h3>
+                  <img src="07_duplicate_serial_test.png" alt="Suspicious / Repeated Serial Scan Test" />
+                  <div class="meta"><b>Batch:</b> CF25071</div>
+                  <div class="meta"><b>Product:</b> Cefarin</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#DC262618;color:#DC2626">SUSPICIOUS PACKAGE (after 2nd scan)</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Scan this QR 3 times to trigger repeated-serial anomaly detection.</p>
+                </div>
+                
+                <div class="card">
+                  <div class="cat">Offline Demo · Non-Listed Pack #3</div>
+                  <h3>Unlisted Batch (Clean Demo Pack #3)</h3>
+                  <img src="08_nonlisted_clean_pack3.png" alt="Unlisted Batch (Clean Demo Pack #3)" />
+                  <div class="meta"><b>Batch:</b> MT050005</div>
+                  <div class="meta"><b>Product:</b> Cardiozen</div>
+                  <div class="badges">
+                    <span class="badge" style="background:#087F7818;color:#087F78">MANUFACTURER RECORD VERIFIED</span>
+                    <span class="badge" style="background:#2563EB18;color:#2563EB">NOT LISTED</span>
+                  </div>
+                  <p class="note">Must display mandatory NOT LISTED disclaimer when scanned offline or online.</p>
+                </div>
+                </div>
+  <footer>Important: QR verification alone does not prove physical medicine authenticity or safety. Fictional demo batches are labelled; listed failing batches cite the supplied CDSCO PDF source files and pages.</footer>
+</body>
+</html>

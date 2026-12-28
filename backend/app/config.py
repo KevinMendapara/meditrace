@@ -1,0 +1,58 @@
+"""Application configuration loaded from environment variables."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+ROOT_DIR = BASE_DIR.parent
+
+load_dotenv(BASE_DIR / ".env")
+load_dotenv(ROOT_DIR / ".env")
+
+APP_NAME = "MediTrace API"
+APP_VERSION = "1.0.0"
+
+# Database: SQLite by default for prototype; PostgreSQL supported via DATABASE_URL.
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(BASE_DIR / 'meditrace.db').as_posix()}")
+
+# Security secrets (always override in production via environment variables)
+JWT_SECRET = os.getenv("MEDTRACE_JWT_SECRET", "dev-only-jwt-secret-change-in-production-2027")
+JWT_ALGORITHM = os.getenv("MEDTRACE_JWT_ALGORITHM", "HS256")
+JWT_EXPIRE_MINUTES = int(os.getenv("MEDTRACE_JWT_EXPIRE_MINUTES", str(12 * 60)))
+
+# Server-side Ed25519 private key path (NEVER exposed to frontend)
+SIGNING_KEY_PATH = Path(os.getenv("MEDTRACE_SIGNING_KEY_PATH", str(BASE_DIR / ".keys" / "ed25519_private.pem")))
+SIGNING_KEY_ID = os.getenv("MEDTRACE_SIGNING_KEY_ID", "mt-ed25519-k1")
+
+# Upload directory & limits
+UPLOAD_DIR = Path(os.getenv("MEDTRACE_UPLOAD_DIR", str(BASE_DIR / "uploads")))
+MAX_UPLOAD_BYTES = int(os.getenv("MEDTRACE_MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))  # 10 MB
+
+# CORS
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "MEDTRACE_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    ).split(",")
+    if origin.strip()
+]
+
+# Paths to extracted CDSCO alert dataset & QR directory
+CDSCO_PROCESSED_JSON = ROOT_DIR / "datasets" / "processed" / "cdsco_alerts.json"
+CDSCO_PDF_DIR = ROOT_DIR / "datasets" / "cdsco"
+QR_OUTPUT_DIR = ROOT_DIR / "qr-codes"
+
+# Mandatory disclaimer for NOT LISTED results
+NOT_LISTED_DISCLAIMER = (
+    "This batch was not found in the available alert database. "
+    "This does not establish that the medicine is safe or approved."
+)
+
+QR_LIMIT_NOTICE = (
+    "QR verification alone does not prove physical medicine authenticity or safety."
+)

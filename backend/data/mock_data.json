@@ -1,0 +1,43 @@
+{
+  "data_notice": "TEMPORARY FICTIONAL DEMONSTRATION RECORDS. Not official CDSCO data and not medical advice.",
+  "users": [
+    {"id":"u-consumer","name":"Aarav Mehta","email":"consumer@meditrace.demo","password_hash":"pbkdf2_sha256$210000$meditrace-demo-2027$oP7NQ+DofJftRSlMZ6RwSj/uICrRQQyY/fybbh6tYOI=","role":"consumer"},
+    {"id":"u-retailer","name":"Nisha Shah","email":"retailer@meditrace.demo","password_hash":"pbkdf2_sha256$210000$meditrace-demo-2027$oP7NQ+DofJftRSlMZ6RwSj/uICrRQQyY/fybbh6tYOI=","role":"retailer"},
+    {"id":"u-wholesaler","name":"Kabir Rao","email":"wholesaler@meditrace.demo","password_hash":"pbkdf2_sha256$210000$meditrace-demo-2027$oP7NQ+DofJftRSlMZ6RwSj/uICrRQQyY/fybbh6tYOI=","role":"wholesaler"},
+    {"id":"u-manufacturer","name":"Mira Iyer","email":"manufacturer@meditrace.demo","password_hash":"pbkdf2_sha256$210000$meditrace-demo-2027$oP7NQ+DofJftRSlMZ6RwSj/uICrRQQyY/fybbh6tYOI=","role":"manufacturer"},
+    {"id":"u-admin","name":"Rohan Sen","email":"admin@meditrace.demo","password_hash":"pbkdf2_sha256$210000$meditrace-demo-2027$oP7NQ+DofJftRSlMZ6RwSj/uICrRQQyY/fybbh6tYOI=","role":"admin"}
+  ],
+  "medicines": [
+    {"id":"med-001","name":"Cefarin 500","strength":"500 mg","manufacturer":"Northstar Remedies","category":"Antibiotic","storage":"Store below 25°C in a dry place.","record_status":"demo verified"},
+    {"id":"med-002","name":"Glycora 5","strength":"5 mg","manufacturer":"Asterion Labs","category":"Diabetes care","storage":"Protect from moisture.","record_status":"demo verified"},
+    {"id":"med-003","name":"Cardiwell 20","strength":"20 mg","manufacturer":"Sapphire Therapeutics","category":"Cardiology","storage":"Store below 30°C.","record_status":"demo verified"},
+    {"id":"med-004","name":"Relivex 10","strength":"10 mg","manufacturer":"Northstar Remedies","category":"General","storage":"Keep in original packaging.","record_status":"demo verified"}
+  ],
+  "cdsco_alerts": [
+    {"id":"demo-alert-001","product_name":"Cefarin 500","manufacturer":"Northstar Remedies","batch_number":"CF24019","expiry_date":"2027-03-31","reporting_month":"April 2025","source":"Fictional demo alert ledger","source_file":null,"page":null,"alert_type":"NSQ demonstration","review_status":"demo published"},
+    {"id":"demo-alert-002","product_name":"Glycora 5","manufacturer":"Asterion Labs","batch_number":"GL24007","expiry_date":"2026-12-31","reporting_month":"June 2025","source":"Fictional demo alert ledger","source_file":null,"page":null,"alert_type":"Spurious demonstration","review_status":"demo published"}
+  ],
+  "dashboards": {
+    "consumer": {"headline":"Know what you scan.","subhead":"Check manufacturer records and loaded quality alerts before making a decision.","stats":[{"label":"Checks this month","value":"8","delta":"+2 this week"},{"label":"Records verified","value":"6","delta":"Against demo registry"},{"label":"Alert matches","value":"1","delta":"Review carefully"}],"activity":[{"title":"Cefarin 500 · CF24019","detail":"Exact alert match · demo ledger","time":"Today, 10:42 AM","tone":"danger"},{"title":"Glycora 5 · GL24011","detail":"No match in loaded ledger","time":"Yesterday, 4:18 PM","tone":"safe"}]},
+    "retailer": {"headline":"Your shop at a glance.","subhead":"Track stock, batch exposure and near expiry inventory.","stats":[{"label":"SKUs in stock","value":"128","delta":"Across 42 batches"},{"label":"Low stock","value":"7","delta":"Needs reorder"},{"label":"Near expiry","value":"12","delta":"Next 90 days"}],"activity":[{"title":"Cefarin 500 · CF24019","detail":"Quarantined · alert review required","time":"Today, 9:20 AM","tone":"danger"},{"title":"Restock received","detail":"Asterion Labs · 18 cartons","time":"Yesterday, 2:06 PM","tone":"safe"}]},
+    "wholesaler": {"headline":"Distribution, in motion.","subhead":"Follow shipments and record simulated handovers across your network.","stats":[{"label":"Active shipments","value":"14","delta":"3 in transit"},{"label":"Cartons moved","value":"2,840","delta":"This month"},{"label":"Exceptions","value":"2","delta":"Needs review"}],"activity":[{"title":"SHP-2048 · Pune → Mumbai","detail":"Simulated RFID scan · 64 cartons","time":"Today, 11:12 AM","tone":"info"},{"title":"Seal check · SHP-2044","detail":"Recorded intact at handover","time":"Today, 8:40 AM","tone":"safe"}]},
+    "manufacturer": {"headline":"Quality starts at the source.","subhead":"Register batches, issue signed demo package IDs and follow product concerns.","stats":[{"label":"Active products","value":"18","delta":"Across 5 brands"},{"label":"Batches issued","value":"96","delta":"This quarter"},{"label":"Open complaints","value":"4","delta":"2 awaiting review"}],"activity":[{"title":"Batch CF24019","detail":"Quality hold · demo alert match","time":"Today, 9:02 AM","tone":"danger"},{"title":"Package serial issued","detail":"Signed QR payload · prototype only","time":"Yesterday, 5:34 PM","tone":"safe"}]},
+    "admin": {"headline":"The signal behind the system.","subhead":"Review alert data and keep every publication decision traceable.","stats":[{"label":"Users","value":"1,248","delta":"Across five roles"},{"label":"Alert records","value":"436","delta":"Demo ledger only"},{"label":"Awaiting review","value":"9","delta":"Extracted records"}],"activity":[{"title":"June 2025 alert PDF","detail":"Extraction staged for human review","time":"Today, 11:08 AM","tone":"info"},{"title":"Login anomaly","detail":"3 failed attempts · demo event","time":"Today, 8:10 AM","tone":"warning"}]}
+  },
+  "inventory": [
+    {"sku":"MED-001","name":"Cefarin 500","batch":"CF24019","manufacturer":"Northstar Remedies","quantity":24,"expiry":"2027-03-31","status":"Quarantine review","tone":"danger"},
+    {"sku":"MED-002","name":"Glycora 5","batch":"GL24011","manufacturer":"Asterion Labs","quantity":12,"expiry":"2026-11-30","status":"In stock","tone":"safe"},
+    {"sku":"MED-003","name":"Cardiwell 20","batch":"CW24108","manufacturer":"Sapphire Therapeutics","quantity":8,"expiry":"2026-08-31","status":"Low stock","tone":"warning"},
+    {"sku":"MED-004","name":"Relivex 10","batch":"RX24031","manufacturer":"Northstar Remedies","quantity":36,"expiry":"2027-01-31","status":"In stock","tone":"safe"}
+  ],
+  "shipments": [
+    {"id":"SHP-2048","route":"Pune → Mumbai","partner":"MediMart Central","cartons":64,"status":"In transit","updated":"Today, 11:12 AM","simulated":true},
+    {"id":"SHP-2044","route":"Nashik → Pune","partner":"CarePoint Pharmacy","cartons":38,"status":"Delivered","updated":"Today, 8:40 AM","simulated":true},
+    {"id":"SHP-2042","route":"Mumbai → Surat","partner":"HealthBridge Wholesale","cartons":92,"status":"Needs review","updated":"Yesterday, 5:22 PM","simulated":true}
+  ],
+  "complaints": [
+    {"id":"CMP-1024","product":"Cefarin 500","batch":"CF24019","summary":"Tablet appearance differs from prior pack","status":"Under review","created":"Today"},
+    {"id":"CMP-1021","product":"Glycora 5","batch":"GL24011","summary":"Outer carton print is smudged","status":"Received","created":"Yesterday"}
+  ]
+}
+

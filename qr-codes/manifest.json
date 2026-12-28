@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "id": "01_valid_manufacturer_record",
+      "title": "Valid Manufacturer Record (Signed Ed25519)",
+      "category": "Demo Kit \u00b7 Non-Listed Pack #1",
+      "expected_status": "MANUFACTURER RECORD VERIFIED",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "CF25071",
+      "product_name": "Cefarin",
+      "notes": "Demo pack \u2014 signed Ed25519 identifier; proves code integrity only, not physical safety.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJDRjI1MDcxIiwiZGVtbyI6dHJ1ZSwiZXhwaXJ5X2RhdGUiOiIyMDI4LTA2LTIwIiwibWFudWZhY3R1cmVfZGF0ZSI6IjIwMjYtMDgtMzAiLCJtYW51ZmFjdHVyZXIiOiJOb3J0aHN0YXIgUmVtZWRpZXMgUHZ0LiBMdGQuIFtERU1PXSIsInByb2R1Y3RfY29kZSI6Ik1FRC0wMDEiLCJwcm9kdWN0X25hbWUiOiJDZWZhcmluIiwic2VyaWFsX251bWJlciI6IlBLRy1DRjI1MDcxLTAxIiwic3RyZW5ndGgiOiIyMDAgbWcifQ.2RNdvzeXADV0BoMpQlMj3rqVyqEbQP7DF_dSrpuYDWdxhkhJ-WL_wmsyhm-hW1BazFug-hERzRE9b0sPooLjDA",
+      "image_url": "/qr-codes/01_valid_manufacturer_record.png"
+    },
+    {
+      "id": "02_tampered_invalid_signature",
+      "title": "Invalid / Tampered Package Identifier",
+      "category": "Security Test",
+      "expected_status": "SUSPICIOUS PACKAGE",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "CF25071",
+      "product_name": "Cefarin",
+      "notes": "Ed25519 signature bytes altered \u2014 verifier must reject signature immediately.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJDRjI1MDcxIiwiZGVtbyI6dHJ1ZSwiZXhwaXJ5X2RhdGUiOiIyMDI4LTA2LTIwIiwibWFudWZhY3R1cmVfZGF0ZSI6IjIwMjYtMDgtMzAiLCJtYW51ZmFjdHVyZXIiOiJOb3J0aHN0YXIgUmVtZWRpZXMgUHZ0LiBMdGQuIFtERU1PXSIsInByb2R1Y3RfY29kZSI6Ik1FRC0wMDEiLCJwcm9kdWN0X25hbWUiOiJDZWZhcmluIiwic2VyaWFsX251bWJlciI6IlBLRy1DRjI1MDcxLTAxIiwic3RyZW5ndGgiOiIyMDAgbWcifQ.2RNdvzeXADV0BoMpQlMj3rqVyqEbQP7DF_dSrpuYDWdxhkhJ-WL_wmsyhm-hW1BazFug-hERzRE9b0sPAAAAAA",
+      "image_url": "/qr-codes/02_tampered_invalid_signature.png"
+    },
+    {
+      "id": "03_expired_medicine",
+      "title": "Expired Medicine (Signed)",
+      "category": "Demo Kit \u00b7 Non-Listed Pack #2",
+      "expected_status": "EXPIRED",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "CF24001-EXP",
+      "product_name": "Pyrocalm",
+      "notes": "Expiry date has passed \u2014 flagged EXPIRED even with valid manufacturer signature.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJDRjI0MDAxLUVYUCIsImRlbW8iOnRydWUsImV4cGlyeV9kYXRlIjoiMjAyNi0wOS0yOSIsIm1hbnVmYWN0dXJlX2RhdGUiOiIyMDI0LTA3LTExIiwibWFudWZhY3R1cmVyIjoiQXN0ZXJpb24gTGFicyBJbmRpYSBbREVNT10iLCJwcm9kdWN0X2NvZGUiOiJNRUQtMDAyIiwicHJvZHVjdF9uYW1lIjoiUHlyb2NhbG0iLCJzZXJpYWxfbnVtYmVyIjoiUEtHLUNGMjQwMDEtRVhQLTAxIiwic3RyZW5ndGgiOiI1MDAgbWcifQ.rWDCbO2VAwjopPWexyMMnRuKYqGfyIv2qc1PfFpbJQDJrIwiYxbSOCwPh_Dp1EYncTuLTXJkJzYyCcvh07DODQ",
+      "image_url": "/qr-codes/03_expired_medicine.png"
+    },
+    {
+      "id": "04_listed_cdsco_spurious",
+      "title": "Listed Failing Batch #1 (Spurious)",
+      "category": "Offline Demo \u00b7 Listed Pack #1",
+      "expected_status": "SUSPICIOUS PACKAGE",
+      "expected_alert": "MATCH",
+      "batch_number": "24460967",
+      "product_name": "Cefixime Tablets IP (TAXIM-O 200 TABLETS)",
+      "notes": "Real CDSCO PDF extract: List of spurious Drugs June-2025.pdf p.1 (June 2025).",
+      "payload": "{\"product_name\": \"Cefixime Tablets IP (TAXIM-O 200 TABLETS)\", \"batch_number\": \"24460967\", \"manufacturer\": \"Under Investigation\", \"expiry_date\": \"2026-06-28\"}",
+      "image_url": "/qr-codes/04_listed_cdsco_spurious.png"
+    },
+    {
+      "id": "05_listed_cdsco_nsq",
+      "title": "Listed Failing Batch #2 (NSQ Central)",
+      "category": "Offline Demo \u00b7 Listed Pack #2",
+      "expected_status": "SUSPICIOUS PACKAGE",
+      "expected_alert": "MATCH",
+      "batch_number": "1-3098",
+      "product_name": "Dextrose Injection I.P. 5%w/v (D5)",
+      "notes": "Real CDSCO PDF extract: CDSCO NSQ june25.pdf p.1 (June 2025).",
+      "payload": "{\"product_name\": \"Dextrose Injection I.P. 5%w/v (D5)\", \"batch_number\": \"1-3098\", \"manufacturer\": \"M/s. Tam-Bran Pharmaceuticals Pvt. Ltd., Plot No. 212 & 216, Sector-1, Industrial Area, Pithampur, District-Dhar (M.P.) India- 454775\", \"expiry_date\": \"2027-12-28\"}",
+      "image_url": "/qr-codes/05_listed_cdsco_nsq.png"
+    },
+    {
+      "id": "06_recalled_batch",
+      "title": "Manufacturer Active Recall",
+      "category": "Recall Workflow Test",
+      "expected_status": "SUSPICIOUS PACKAGE",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "PG25019-RCL",
+      "product_name": "Pantogard",
+      "notes": "Demo recall RCL-DEMO-2026-01 active \u2014 triggers alert even when not in CDSCO PDF ledger.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJQRzI1MDE5LVJDTCIsImRlbW8iOnRydWUsImV4cGlyeV9kYXRlIjoiMjAyNy0xMi0yMyIsIm1hbnVmYWN0dXJlX2RhdGUiOiIyMDI2LTA3LTAxIiwibWFudWZhY3R1cmVyIjoiU2FwcGhpcmUgVGhlcmFwZXV0aWNzIFtERU1PXSIsInByb2R1Y3RfY29kZSI6Ik1FRC0wMDMiLCJwcm9kdWN0X25hbWUiOiJQYW50b2dhcmQiLCJzZXJpYWxfbnVtYmVyIjoiUEtHLVBHMjUwMTktUkNMLTAxIiwic3RyZW5ndGgiOiI0MCBtZyJ9.s_UsavRBqsaxXtsuvwmjJ35PBkBIXOBFFFvikBukRpMRgza4b22AFTo4jAVGAsWV9Jbtj6rKFjFPEWDKWBWLCg",
+      "image_url": "/qr-codes/06_recalled_batch.png"
+    },
+    {
+      "id": "07_duplicate_serial_test",
+      "title": "Suspicious / Repeated Serial Scan Test",
+      "category": "Anti-Cloning Test",
+      "expected_status": "SUSPICIOUS PACKAGE (after 2nd scan)",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "CF25071",
+      "product_name": "Cefarin",
+      "notes": "Scan this QR 3 times to trigger repeated-serial anomaly detection.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJDRjI1MDcxIiwiZGVtbyI6dHJ1ZSwiZXhwaXJ5X2RhdGUiOiIyMDI4LTA2LTIwIiwibWFudWZhY3R1cmVfZGF0ZSI6IjIwMjYtMDgtMzAiLCJtYW51ZmFjdHVyZXIiOiJOb3J0aHN0YXIgUmVtZWRpZXMgUHZ0LiBMdGQuIFtERU1PXSIsInByb2R1Y3RfY29kZSI6Ik1FRC0wMDEiLCJwcm9kdWN0X25hbWUiOiJDZWZhcmluIiwic2VyaWFsX251bWJlciI6IlBLRy1DRjI1MDcxLTAyIiwic3RyZW5ndGgiOiIyMDAgbWcifQ.zm9_duGJxDYbzlYcZuMheLQwRm8jpb82icvlCt_ch6atHmbnbMZb3BY_92ED0QJAdtIbFfHQnRmEWYBYyTupCw",
+      "image_url": "/qr-codes/07_duplicate_serial_test.png"
+    },
+    {
+      "id": "08_nonlisted_clean_pack3",
+      "title": "Unlisted Batch (Clean Demo Pack #3)",
+      "category": "Offline Demo \u00b7 Non-Listed Pack #3",
+      "expected_status": "MANUFACTURER RECORD VERIFIED",
+      "expected_alert": "NOT LISTED",
+      "batch_number": "MT050005",
+      "product_name": "Cardiozen",
+      "notes": "Must display mandatory NOT LISTED disclaimer when scanned offline or online.",
+      "payload": "MEDTRACE2:eyJiYXRjaF9udW1iZXIiOiJNVDA1MDAwNSIsImRlbW8iOnRydWUsImV4cGlyeV9kYXRlIjoiMjAyOC0wNS0yMSIsIm1hbnVmYWN0dXJlX2RhdGUiOiIyMDI1LTExLTI4IiwibWFudWZhY3R1cmVyIjoiQXN0ZXJpb24gTGFicyBJbmRpYSBbREVNT10iLCJwcm9kdWN0X2NvZGUiOiJNRUQtMDA1IiwicHJvZHVjdF9uYW1lIjoiQ2FyZGlvemVuIiwic2VyaWFsX251bWJlciI6IlBLRy1NVDA1MDAwNS0wMSIsInN0cmVuZ3RoIjoiNSBtZyJ9.R5OKyGJS8W4_3HseMFaeVUkL1izNNa6Sd12I7H_wwbIdo4M66_NtNQJz0hovJcGM0rEjAUwKnhzDPk5Fr5hLDw",
+      "image_url": "/qr-codes/08_nonlisted_clean_pack3.png"
+    }
+  ]
+}

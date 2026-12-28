@@ -1,0 +1,20 @@
+{
+  "name": "MediTrace — Medicine Verification",
+  "short_name": "MediTrace",
+  "description": "Offline-capable pharmaceutical verification, CDSCO alert check & supply chain platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F7FA",
+  "theme_color": "#087F78",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

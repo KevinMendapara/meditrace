@@ -1,0 +1,2899 @@
+{
+  "notice": "All records in this file are fictional demonstration data. They are not official CDSCO records or real manufacturers.",
+  "manufacturers": [
+    {
+      "id": "mfr-01",
+      "name": "Fictional Demo Manufacturer 01"
+    },
+    {
+      "id": "mfr-02",
+      "name": "Fictional Demo Manufacturer 02"
+    },
+    {
+      "id": "mfr-03",
+      "name": "Fictional Demo Manufacturer 03"
+    }
+  ],
+  "retailers": [
+    {
+      "id": "ret-01",
+      "name": "Demo Retail Pharmacy 01"
+    },
+    {
+      "id": "ret-02",
+      "name": "Demo Retail Pharmacy 02"
+    },
+    {
+      "id": "ret-03",
+      "name": "Demo Retail Pharmacy 03"
+    },
+    {
+      "id": "ret-04",
+      "name": "Demo Retail Pharmacy 04"
+    },
+    {
+      "id": "ret-05",
+      "name": "Demo Retail Pharmacy 05"
+    }
+  ],
+  "wholesalers": [
+    {
+      "id": "wh-01",
+      "name": "Demo Distribution Hub 01"
+    },
+    {
+      "id": "wh-02",
+      "name": "Demo Distribution Hub 02"
+    },
+    {
+      "id": "wh-03",
+      "name": "Demo Distribution Hub 03"
+    }
+  ],
+  "medicines": [
+    {
+      "id": "med-001",
+      "name": "Demo Medicine 001",
+      "strength": "10 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-002",
+      "name": "Demo Medicine 002",
+      "strength": "15 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-003",
+      "name": "Demo Medicine 003",
+      "strength": "20 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-004",
+      "name": "Demo Medicine 004",
+      "strength": "25 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-005",
+      "name": "Demo Medicine 005",
+      "strength": "30 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-006",
+      "name": "Demo Medicine 006",
+      "strength": "35 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-007",
+      "name": "Demo Medicine 007",
+      "strength": "40 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-008",
+      "name": "Demo Medicine 008",
+      "strength": "5 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-009",
+      "name": "Demo Medicine 009",
+      "strength": "10 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-010",
+      "name": "Demo Medicine 010",
+      "strength": "15 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-011",
+      "name": "Demo Medicine 011",
+      "strength": "20 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-012",
+      "name": "Demo Medicine 012",
+      "strength": "25 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-013",
+      "name": "Demo Medicine 013",
+      "strength": "30 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-014",
+      "name": "Demo Medicine 014",
+      "strength": "35 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-015",
+      "name": "Demo Medicine 015",
+      "strength": "40 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-016",
+      "name": "Demo Medicine 016",
+      "strength": "5 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-017",
+      "name": "Demo Medicine 017",
+      "strength": "10 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-018",
+      "name": "Demo Medicine 018",
+      "strength": "15 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-019",
+      "name": "Demo Medicine 019",
+      "strength": "20 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-020",
+      "name": "Demo Medicine 020",
+      "strength": "25 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-021",
+      "name": "Demo Medicine 021",
+      "strength": "30 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-022",
+      "name": "Demo Medicine 022",
+      "strength": "35 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-023",
+      "name": "Demo Medicine 023",
+      "strength": "40 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-024",
+      "name": "Demo Medicine 024",
+      "strength": "5 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-025",
+      "name": "Demo Medicine 025",
+      "strength": "10 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-026",
+      "name": "Demo Medicine 026",
+      "strength": "15 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-027",
+      "name": "Demo Medicine 027",
+      "strength": "20 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-028",
+      "name": "Demo Medicine 028",
+      "strength": "25 mg",
+      "manufacturer_id": "mfr-01",
+      "manufacturer": "Fictional Demo Manufacturer 01",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-029",
+      "name": "Demo Medicine 029",
+      "strength": "30 mg",
+      "manufacturer_id": "mfr-02",
+      "manufacturer": "Fictional Demo Manufacturer 02",
+      "record_status": "fictional demo"
+    },
+    {
+      "id": "med-030",
+      "name": "Demo Medicine 030",
+      "strength": "35 mg",
+      "manufacturer_id": "mfr-03",
+      "manufacturer": "Fictional Demo Manufacturer 03",
+      "record_status": "fictional demo"
+    }
+  ],
+  "batches": [
+    {
+      "id": "batch-001",
+      "medicine_id": "med-001",
+      "batch_number": "DM00001",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-002",
+      "medicine_id": "med-002",
+      "batch_number": "DM00002",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-003",
+      "medicine_id": "med-003",
+      "batch_number": "DM00003",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-004",
+      "medicine_id": "med-004",
+      "batch_number": "DM00004",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-005",
+      "medicine_id": "med-005",
+      "batch_number": "DM00005",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-006",
+      "medicine_id": "med-006",
+      "batch_number": "DM00006",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-007",
+      "medicine_id": "med-007",
+      "batch_number": "DM00007",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-008",
+      "medicine_id": "med-008",
+      "batch_number": "DM00008",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-009",
+      "medicine_id": "med-009",
+      "batch_number": "DM00009",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-010",
+      "medicine_id": "med-010",
+      "batch_number": "DM00010",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-011",
+      "medicine_id": "med-011",
+      "batch_number": "DM00011",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-012",
+      "medicine_id": "med-012",
+      "batch_number": "DM00012",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-013",
+      "medicine_id": "med-013",
+      "batch_number": "DM00013",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-014",
+      "medicine_id": "med-014",
+      "batch_number": "DM00014",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-015",
+      "medicine_id": "med-015",
+      "batch_number": "DM00015",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-016",
+      "medicine_id": "med-016",
+      "batch_number": "DM00016",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-017",
+      "medicine_id": "med-017",
+      "batch_number": "DM00017",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-018",
+      "medicine_id": "med-018",
+      "batch_number": "DM00018",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-019",
+      "medicine_id": "med-019",
+      "batch_number": "DM00019",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-020",
+      "medicine_id": "med-020",
+      "batch_number": "DM00020",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-021",
+      "medicine_id": "med-021",
+      "batch_number": "DM00021",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-022",
+      "medicine_id": "med-022",
+      "batch_number": "DM00022",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-023",
+      "medicine_id": "med-023",
+      "batch_number": "DM00023",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-024",
+      "medicine_id": "med-024",
+      "batch_number": "DM00024",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-025",
+      "medicine_id": "med-025",
+      "batch_number": "DM00025",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-026",
+      "medicine_id": "med-026",
+      "batch_number": "DM00026",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-027",
+      "medicine_id": "med-027",
+      "batch_number": "DM00027",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-028",
+      "medicine_id": "med-028",
+      "batch_number": "DM00028",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-029",
+      "medicine_id": "med-029",
+      "batch_number": "DM00029",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-030",
+      "medicine_id": "med-030",
+      "batch_number": "DM00030",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-031",
+      "medicine_id": "med-001",
+      "batch_number": "DM00031",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-032",
+      "medicine_id": "med-002",
+      "batch_number": "DM00032",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-033",
+      "medicine_id": "med-003",
+      "batch_number": "DM00033",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-034",
+      "medicine_id": "med-004",
+      "batch_number": "DM00034",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-035",
+      "medicine_id": "med-005",
+      "batch_number": "DM00035",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-036",
+      "medicine_id": "med-006",
+      "batch_number": "DM00036",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-037",
+      "medicine_id": "med-007",
+      "batch_number": "DM00037",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-038",
+      "medicine_id": "med-008",
+      "batch_number": "DM00038",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-039",
+      "medicine_id": "med-009",
+      "batch_number": "DM00039",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-040",
+      "medicine_id": "med-010",
+      "batch_number": "DM00040",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-041",
+      "medicine_id": "med-011",
+      "batch_number": "DM00041",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-042",
+      "medicine_id": "med-012",
+      "batch_number": "DM00042",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-043",
+      "medicine_id": "med-013",
+      "batch_number": "DM00043",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-044",
+      "medicine_id": "med-014",
+      "batch_number": "DM00044",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-045",
+      "medicine_id": "med-015",
+      "batch_number": "DM00045",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-046",
+      "medicine_id": "med-016",
+      "batch_number": "DM00046",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-047",
+      "medicine_id": "med-017",
+      "batch_number": "DM00047",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-048",
+      "medicine_id": "med-018",
+      "batch_number": "DM00048",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-049",
+      "medicine_id": "med-019",
+      "batch_number": "DM00049",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-050",
+      "medicine_id": "med-020",
+      "batch_number": "DM00050",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-051",
+      "medicine_id": "med-021",
+      "batch_number": "DM00051",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-052",
+      "medicine_id": "med-022",
+      "batch_number": "DM00052",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-053",
+      "medicine_id": "med-023",
+      "batch_number": "DM00053",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-054",
+      "medicine_id": "med-024",
+      "batch_number": "DM00054",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-055",
+      "medicine_id": "med-025",
+      "batch_number": "DM00055",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-056",
+      "medicine_id": "med-026",
+      "batch_number": "DM00056",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-057",
+      "medicine_id": "med-027",
+      "batch_number": "DM00057",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-058",
+      "medicine_id": "med-028",
+      "batch_number": "DM00058",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-059",
+      "medicine_id": "med-029",
+      "batch_number": "DM00059",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-060",
+      "medicine_id": "med-030",
+      "batch_number": "DM00060",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-061",
+      "medicine_id": "med-001",
+      "batch_number": "DM00061",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-062",
+      "medicine_id": "med-002",
+      "batch_number": "DM00062",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-063",
+      "medicine_id": "med-003",
+      "batch_number": "DM00063",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-064",
+      "medicine_id": "med-004",
+      "batch_number": "DM00064",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-065",
+      "medicine_id": "med-005",
+      "batch_number": "DM00065",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-066",
+      "medicine_id": "med-006",
+      "batch_number": "DM00066",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-067",
+      "medicine_id": "med-007",
+      "batch_number": "DM00067",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-068",
+      "medicine_id": "med-008",
+      "batch_number": "DM00068",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-069",
+      "medicine_id": "med-009",
+      "batch_number": "DM00069",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-070",
+      "medicine_id": "med-010",
+      "batch_number": "DM00070",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-071",
+      "medicine_id": "med-011",
+      "batch_number": "DM00071",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-072",
+      "medicine_id": "med-012",
+      "batch_number": "DM00072",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-073",
+      "medicine_id": "med-013",
+      "batch_number": "DM00073",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-074",
+      "medicine_id": "med-014",
+      "batch_number": "DM00074",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-075",
+      "medicine_id": "med-015",
+      "batch_number": "DM00075",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-076",
+      "medicine_id": "med-016",
+      "batch_number": "DM00076",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-077",
+      "medicine_id": "med-017",
+      "batch_number": "DM00077",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-078",
+      "medicine_id": "med-018",
+      "batch_number": "DM00078",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-079",
+      "medicine_id": "med-019",
+      "batch_number": "DM00079",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-080",
+      "medicine_id": "med-020",
+      "batch_number": "DM00080",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-081",
+      "medicine_id": "med-021",
+      "batch_number": "DM00081",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-082",
+      "medicine_id": "med-022",
+      "batch_number": "DM00082",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-083",
+      "medicine_id": "med-023",
+      "batch_number": "DM00083",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-084",
+      "medicine_id": "med-024",
+      "batch_number": "DM00084",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-085",
+      "medicine_id": "med-025",
+      "batch_number": "DM00085",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-086",
+      "medicine_id": "med-026",
+      "batch_number": "DM00086",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-087",
+      "medicine_id": "med-027",
+      "batch_number": "DM00087",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-088",
+      "medicine_id": "med-028",
+      "batch_number": "DM00088",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-089",
+      "medicine_id": "med-029",
+      "batch_number": "DM00089",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-06-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-090",
+      "medicine_id": "med-030",
+      "batch_number": "DM00090",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-07-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-091",
+      "medicine_id": "med-001",
+      "batch_number": "DM00091",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-08-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-092",
+      "medicine_id": "med-002",
+      "batch_number": "DM00092",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-09-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-093",
+      "medicine_id": "med-003",
+      "batch_number": "DM00093",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-10-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-094",
+      "medicine_id": "med-004",
+      "batch_number": "DM00094",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-11-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-095",
+      "medicine_id": "med-005",
+      "batch_number": "DM00095",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-12-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-096",
+      "medicine_id": "med-006",
+      "batch_number": "DM00096",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-01-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-097",
+      "medicine_id": "med-007",
+      "batch_number": "DM00097",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-02-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-098",
+      "medicine_id": "med-008",
+      "batch_number": "DM00098",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-03-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-099",
+      "medicine_id": "med-009",
+      "batch_number": "DM00099",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2028-04-28",
+      "status": "fictional demo"
+    },
+    {
+      "id": "batch-100",
+      "medicine_id": "med-010",
+      "batch_number": "DM00100",
+      "manufacture_date": "2025-01-15",
+      "expiry_date": "2027-05-28",
+      "status": "fictional demo"
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-001-01",
+      "batch_id": "batch-001",
+      "serial_number": "PKG-DM00001-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-001-02",
+      "batch_id": "batch-001",
+      "serial_number": "PKG-DM00001-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-001-03",
+      "batch_id": "batch-001",
+      "serial_number": "PKG-DM00001-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-002-01",
+      "batch_id": "batch-002",
+      "serial_number": "PKG-DM00002-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-002-02",
+      "batch_id": "batch-002",
+      "serial_number": "PKG-DM00002-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-002-03",
+      "batch_id": "batch-002",
+      "serial_number": "PKG-DM00002-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-003-01",
+      "batch_id": "batch-003",
+      "serial_number": "PKG-DM00003-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-003-02",
+      "batch_id": "batch-003",
+      "serial_number": "PKG-DM00003-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-003-03",
+      "batch_id": "batch-003",
+      "serial_number": "PKG-DM00003-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-004-01",
+      "batch_id": "batch-004",
+      "serial_number": "PKG-DM00004-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-004-02",
+      "batch_id": "batch-004",
+      "serial_number": "PKG-DM00004-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-004-03",
+      "batch_id": "batch-004",
+      "serial_number": "PKG-DM00004-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-005-01",
+      "batch_id": "batch-005",
+      "serial_number": "PKG-DM00005-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-005-02",
+      "batch_id": "batch-005",
+      "serial_number": "PKG-DM00005-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-005-03",
+      "batch_id": "batch-005",
+      "serial_number": "PKG-DM00005-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-006-01",
+      "batch_id": "batch-006",
+      "serial_number": "PKG-DM00006-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-006-02",
+      "batch_id": "batch-006",
+      "serial_number": "PKG-DM00006-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-006-03",
+      "batch_id": "batch-006",
+      "serial_number": "PKG-DM00006-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-007-01",
+      "batch_id": "batch-007",
+      "serial_number": "PKG-DM00007-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-007-02",
+      "batch_id": "batch-007",
+      "serial_number": "PKG-DM00007-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-007-03",
+      "batch_id": "batch-007",
+      "serial_number": "PKG-DM00007-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-008-01",
+      "batch_id": "batch-008",
+      "serial_number": "PKG-DM00008-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-008-02",
+      "batch_id": "batch-008",
+      "serial_number": "PKG-DM00008-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-008-03",
+      "batch_id": "batch-008",
+      "serial_number": "PKG-DM00008-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-009-01",
+      "batch_id": "batch-009",
+      "serial_number": "PKG-DM00009-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-009-02",
+      "batch_id": "batch-009",
+      "serial_number": "PKG-DM00009-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-009-03",
+      "batch_id": "batch-009",
+      "serial_number": "PKG-DM00009-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-010-01",
+      "batch_id": "batch-010",
+      "serial_number": "PKG-DM00010-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-010-02",
+      "batch_id": "batch-010",
+      "serial_number": "PKG-DM00010-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-010-03",
+      "batch_id": "batch-010",
+      "serial_number": "PKG-DM00010-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-011-01",
+      "batch_id": "batch-011",
+      "serial_number": "PKG-DM00011-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-011-02",
+      "batch_id": "batch-011",
+      "serial_number": "PKG-DM00011-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-011-03",
+      "batch_id": "batch-011",
+      "serial_number": "PKG-DM00011-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-012-01",
+      "batch_id": "batch-012",
+      "serial_number": "PKG-DM00012-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-012-02",
+      "batch_id": "batch-012",
+      "serial_number": "PKG-DM00012-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-012-03",
+      "batch_id": "batch-012",
+      "serial_number": "PKG-DM00012-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-013-01",
+      "batch_id": "batch-013",
+      "serial_number": "PKG-DM00013-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-013-02",
+      "batch_id": "batch-013",
+      "serial_number": "PKG-DM00013-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-013-03",
+      "batch_id": "batch-013",
+      "serial_number": "PKG-DM00013-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-014-01",
+      "batch_id": "batch-014",
+      "serial_number": "PKG-DM00014-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-014-02",
+      "batch_id": "batch-014",
+      "serial_number": "PKG-DM00014-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-014-03",
+      "batch_id": "batch-014",
+      "serial_number": "PKG-DM00014-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-015-01",
+      "batch_id": "batch-015",
+      "serial_number": "PKG-DM00015-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-015-02",
+      "batch_id": "batch-015",
+      "serial_number": "PKG-DM00015-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-015-03",
+      "batch_id": "batch-015",
+      "serial_number": "PKG-DM00015-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-016-01",
+      "batch_id": "batch-016",
+      "serial_number": "PKG-DM00016-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-016-02",
+      "batch_id": "batch-016",
+      "serial_number": "PKG-DM00016-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-016-03",
+      "batch_id": "batch-016",
+      "serial_number": "PKG-DM00016-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-017-01",
+      "batch_id": "batch-017",
+      "serial_number": "PKG-DM00017-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-017-02",
+      "batch_id": "batch-017",
+      "serial_number": "PKG-DM00017-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-017-03",
+      "batch_id": "batch-017",
+      "serial_number": "PKG-DM00017-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-018-01",
+      "batch_id": "batch-018",
+      "serial_number": "PKG-DM00018-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-018-02",
+      "batch_id": "batch-018",
+      "serial_number": "PKG-DM00018-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-018-03",
+      "batch_id": "batch-018",
+      "serial_number": "PKG-DM00018-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-019-01",
+      "batch_id": "batch-019",
+      "serial_number": "PKG-DM00019-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-019-02",
+      "batch_id": "batch-019",
+      "serial_number": "PKG-DM00019-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-019-03",
+      "batch_id": "batch-019",
+      "serial_number": "PKG-DM00019-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-020-01",
+      "batch_id": "batch-020",
+      "serial_number": "PKG-DM00020-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-020-02",
+      "batch_id": "batch-020",
+      "serial_number": "PKG-DM00020-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-020-03",
+      "batch_id": "batch-020",
+      "serial_number": "PKG-DM00020-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-021-01",
+      "batch_id": "batch-021",
+      "serial_number": "PKG-DM00021-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-021-02",
+      "batch_id": "batch-021",
+      "serial_number": "PKG-DM00021-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-021-03",
+      "batch_id": "batch-021",
+      "serial_number": "PKG-DM00021-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-022-01",
+      "batch_id": "batch-022",
+      "serial_number": "PKG-DM00022-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-022-02",
+      "batch_id": "batch-022",
+      "serial_number": "PKG-DM00022-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-022-03",
+      "batch_id": "batch-022",
+      "serial_number": "PKG-DM00022-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-023-01",
+      "batch_id": "batch-023",
+      "serial_number": "PKG-DM00023-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-023-02",
+      "batch_id": "batch-023",
+      "serial_number": "PKG-DM00023-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-023-03",
+      "batch_id": "batch-023",
+      "serial_number": "PKG-DM00023-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-024-01",
+      "batch_id": "batch-024",
+      "serial_number": "PKG-DM00024-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-024-02",
+      "batch_id": "batch-024",
+      "serial_number": "PKG-DM00024-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-024-03",
+      "batch_id": "batch-024",
+      "serial_number": "PKG-DM00024-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-025-01",
+      "batch_id": "batch-025",
+      "serial_number": "PKG-DM00025-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-025-02",
+      "batch_id": "batch-025",
+      "serial_number": "PKG-DM00025-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-025-03",
+      "batch_id": "batch-025",
+      "serial_number": "PKG-DM00025-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-026-01",
+      "batch_id": "batch-026",
+      "serial_number": "PKG-DM00026-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-026-02",
+      "batch_id": "batch-026",
+      "serial_number": "PKG-DM00026-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-026-03",
+      "batch_id": "batch-026",
+      "serial_number": "PKG-DM00026-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-027-01",
+      "batch_id": "batch-027",
+      "serial_number": "PKG-DM00027-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-027-02",
+      "batch_id": "batch-027",
+      "serial_number": "PKG-DM00027-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-027-03",
+      "batch_id": "batch-027",
+      "serial_number": "PKG-DM00027-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-028-01",
+      "batch_id": "batch-028",
+      "serial_number": "PKG-DM00028-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-028-02",
+      "batch_id": "batch-028",
+      "serial_number": "PKG-DM00028-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-028-03",
+      "batch_id": "batch-028",
+      "serial_number": "PKG-DM00028-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-029-01",
+      "batch_id": "batch-029",
+      "serial_number": "PKG-DM00029-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-029-02",
+      "batch_id": "batch-029",
+      "serial_number": "PKG-DM00029-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-029-03",
+      "batch_id": "batch-029",
+      "serial_number": "PKG-DM00029-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-030-01",
+      "batch_id": "batch-030",
+      "serial_number": "PKG-DM00030-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-030-02",
+      "batch_id": "batch-030",
+      "serial_number": "PKG-DM00030-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-030-03",
+      "batch_id": "batch-030",
+      "serial_number": "PKG-DM00030-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-031-01",
+      "batch_id": "batch-031",
+      "serial_number": "PKG-DM00031-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-031-02",
+      "batch_id": "batch-031",
+      "serial_number": "PKG-DM00031-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-031-03",
+      "batch_id": "batch-031",
+      "serial_number": "PKG-DM00031-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-032-01",
+      "batch_id": "batch-032",
+      "serial_number": "PKG-DM00032-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-032-02",
+      "batch_id": "batch-032",
+      "serial_number": "PKG-DM00032-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-032-03",
+      "batch_id": "batch-032",
+      "serial_number": "PKG-DM00032-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-033-01",
+      "batch_id": "batch-033",
+      "serial_number": "PKG-DM00033-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-033-02",
+      "batch_id": "batch-033",
+      "serial_number": "PKG-DM00033-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-033-03",
+      "batch_id": "batch-033",
+      "serial_number": "PKG-DM00033-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-034-01",
+      "batch_id": "batch-034",
+      "serial_number": "PKG-DM00034-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-034-02",
+      "batch_id": "batch-034",
+      "serial_number": "PKG-DM00034-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-034-03",
+      "batch_id": "batch-034",
+      "serial_number": "PKG-DM00034-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-035-01",
+      "batch_id": "batch-035",
+      "serial_number": "PKG-DM00035-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-035-02",
+      "batch_id": "batch-035",
+      "serial_number": "PKG-DM00035-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-035-03",
+      "batch_id": "batch-035",
+      "serial_number": "PKG-DM00035-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-036-01",
+      "batch_id": "batch-036",
+      "serial_number": "PKG-DM00036-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-036-02",
+      "batch_id": "batch-036",
+      "serial_number": "PKG-DM00036-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-036-03",
+      "batch_id": "batch-036",
+      "serial_number": "PKG-DM00036-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-037-01",
+      "batch_id": "batch-037",
+      "serial_number": "PKG-DM00037-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-037-02",
+      "batch_id": "batch-037",
+      "serial_number": "PKG-DM00037-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-037-03",
+      "batch_id": "batch-037",
+      "serial_number": "PKG-DM00037-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-038-01",
+      "batch_id": "batch-038",
+      "serial_number": "PKG-DM00038-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-038-02",
+      "batch_id": "batch-038",
+      "serial_number": "PKG-DM00038-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-038-03",
+      "batch_id": "batch-038",
+      "serial_number": "PKG-DM00038-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-039-01",
+      "batch_id": "batch-039",
+      "serial_number": "PKG-DM00039-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-039-02",
+      "batch_id": "batch-039",
+      "serial_number": "PKG-DM00039-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-039-03",
+      "batch_id": "batch-039",
+      "serial_number": "PKG-DM00039-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-040-01",
+      "batch_id": "batch-040",
+      "serial_number": "PKG-DM00040-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-040-02",
+      "batch_id": "batch-040",
+      "serial_number": "PKG-DM00040-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-040-03",
+      "batch_id": "batch-040",
+      "serial_number": "PKG-DM00040-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-041-01",
+      "batch_id": "batch-041",
+      "serial_number": "PKG-DM00041-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-041-02",
+      "batch_id": "batch-041",
+      "serial_number": "PKG-DM00041-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-041-03",
+      "batch_id": "batch-041",
+      "serial_number": "PKG-DM00041-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-042-01",
+      "batch_id": "batch-042",
+      "serial_number": "PKG-DM00042-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-042-02",
+      "batch_id": "batch-042",
+      "serial_number": "PKG-DM00042-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-042-03",
+      "batch_id": "batch-042",
+      "serial_number": "PKG-DM00042-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-043-01",
+      "batch_id": "batch-043",
+      "serial_number": "PKG-DM00043-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-043-02",
+      "batch_id": "batch-043",
+      "serial_number": "PKG-DM00043-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-043-03",
+      "batch_id": "batch-043",
+      "serial_number": "PKG-DM00043-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-044-01",
+      "batch_id": "batch-044",
+      "serial_number": "PKG-DM00044-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-044-02",
+      "batch_id": "batch-044",
+      "serial_number": "PKG-DM00044-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-044-03",
+      "batch_id": "batch-044",
+      "serial_number": "PKG-DM00044-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-045-01",
+      "batch_id": "batch-045",
+      "serial_number": "PKG-DM00045-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-045-02",
+      "batch_id": "batch-045",
+      "serial_number": "PKG-DM00045-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-045-03",
+      "batch_id": "batch-045",
+      "serial_number": "PKG-DM00045-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-046-01",
+      "batch_id": "batch-046",
+      "serial_number": "PKG-DM00046-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-046-02",
+      "batch_id": "batch-046",
+      "serial_number": "PKG-DM00046-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-046-03",
+      "batch_id": "batch-046",
+      "serial_number": "PKG-DM00046-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-047-01",
+      "batch_id": "batch-047",
+      "serial_number": "PKG-DM00047-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-047-02",
+      "batch_id": "batch-047",
+      "serial_number": "PKG-DM00047-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-047-03",
+      "batch_id": "batch-047",
+      "serial_number": "PKG-DM00047-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-048-01",
+      "batch_id": "batch-048",
+      "serial_number": "PKG-DM00048-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-048-02",
+      "batch_id": "batch-048",
+      "serial_number": "PKG-DM00048-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-048-03",
+      "batch_id": "batch-048",
+      "serial_number": "PKG-DM00048-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-049-01",
+      "batch_id": "batch-049",
+      "serial_number": "PKG-DM00049-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-049-02",
+      "batch_id": "batch-049",
+      "serial_number": "PKG-DM00049-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-049-03",
+      "batch_id": "batch-049",
+      "serial_number": "PKG-DM00049-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-050-01",
+      "batch_id": "batch-050",
+      "serial_number": "PKG-DM00050-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-050-02",
+      "batch_id": "batch-050",
+      "serial_number": "PKG-DM00050-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-050-03",
+      "batch_id": "batch-050",
+      "serial_number": "PKG-DM00050-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-051-01",
+      "batch_id": "batch-051",
+      "serial_number": "PKG-DM00051-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-051-02",
+      "batch_id": "batch-051",
+      "serial_number": "PKG-DM00051-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-051-03",
+      "batch_id": "batch-051",
+      "serial_number": "PKG-DM00051-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-052-01",
+      "batch_id": "batch-052",
+      "serial_number": "PKG-DM00052-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-052-02",
+      "batch_id": "batch-052",
+      "serial_number": "PKG-DM00052-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-052-03",
+      "batch_id": "batch-052",
+      "serial_number": "PKG-DM00052-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-053-01",
+      "batch_id": "batch-053",
+      "serial_number": "PKG-DM00053-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-053-02",
+      "batch_id": "batch-053",
+      "serial_number": "PKG-DM00053-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-053-03",
+      "batch_id": "batch-053",
+      "serial_number": "PKG-DM00053-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-054-01",
+      "batch_id": "batch-054",
+      "serial_number": "PKG-DM00054-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-054-02",
+      "batch_id": "batch-054",
+      "serial_number": "PKG-DM00054-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-054-03",
+      "batch_id": "batch-054",
+      "serial_number": "PKG-DM00054-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-055-01",
+      "batch_id": "batch-055",
+      "serial_number": "PKG-DM00055-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-055-02",
+      "batch_id": "batch-055",
+      "serial_number": "PKG-DM00055-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-055-03",
+      "batch_id": "batch-055",
+      "serial_number": "PKG-DM00055-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-056-01",
+      "batch_id": "batch-056",
+      "serial_number": "PKG-DM00056-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-056-02",
+      "batch_id": "batch-056",
+      "serial_number": "PKG-DM00056-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-056-03",
+      "batch_id": "batch-056",
+      "serial_number": "PKG-DM00056-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-057-01",
+      "batch_id": "batch-057",
+      "serial_number": "PKG-DM00057-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-057-02",
+      "batch_id": "batch-057",
+      "serial_number": "PKG-DM00057-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-057-03",
+      "batch_id": "batch-057",
+      "serial_number": "PKG-DM00057-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-058-01",
+      "batch_id": "batch-058",
+      "serial_number": "PKG-DM00058-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-058-02",
+      "batch_id": "batch-058",
+      "serial_number": "PKG-DM00058-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-058-03",
+      "batch_id": "batch-058",
+      "serial_number": "PKG-DM00058-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-059-01",
+      "batch_id": "batch-059",
+      "serial_number": "PKG-DM00059-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-059-02",
+      "batch_id": "batch-059",
+      "serial_number": "PKG-DM00059-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-059-03",
+      "batch_id": "batch-059",
+      "serial_number": "PKG-DM00059-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-060-01",
+      "batch_id": "batch-060",
+      "serial_number": "PKG-DM00060-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-060-02",
+      "batch_id": "batch-060",
+      "serial_number": "PKG-DM00060-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-060-03",
+      "batch_id": "batch-060",
+      "serial_number": "PKG-DM00060-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-061-01",
+      "batch_id": "batch-061",
+      "serial_number": "PKG-DM00061-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-061-02",
+      "batch_id": "batch-061",
+      "serial_number": "PKG-DM00061-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-061-03",
+      "batch_id": "batch-061",
+      "serial_number": "PKG-DM00061-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-062-01",
+      "batch_id": "batch-062",
+      "serial_number": "PKG-DM00062-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-062-02",
+      "batch_id": "batch-062",
+      "serial_number": "PKG-DM00062-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-062-03",
+      "batch_id": "batch-062",
+      "serial_number": "PKG-DM00062-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-063-01",
+      "batch_id": "batch-063",
+      "serial_number": "PKG-DM00063-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-063-02",
+      "batch_id": "batch-063",
+      "serial_number": "PKG-DM00063-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-063-03",
+      "batch_id": "batch-063",
+      "serial_number": "PKG-DM00063-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-064-01",
+      "batch_id": "batch-064",
+      "serial_number": "PKG-DM00064-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-064-02",
+      "batch_id": "batch-064",
+      "serial_number": "PKG-DM00064-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-064-03",
+      "batch_id": "batch-064",
+      "serial_number": "PKG-DM00064-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-065-01",
+      "batch_id": "batch-065",
+      "serial_number": "PKG-DM00065-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-065-02",
+      "batch_id": "batch-065",
+      "serial_number": "PKG-DM00065-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-065-03",
+      "batch_id": "batch-065",
+      "serial_number": "PKG-DM00065-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-066-01",
+      "batch_id": "batch-066",
+      "serial_number": "PKG-DM00066-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-066-02",
+      "batch_id": "batch-066",
+      "serial_number": "PKG-DM00066-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-066-03",
+      "batch_id": "batch-066",
+      "serial_number": "PKG-DM00066-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-067-01",
+      "batch_id": "batch-067",
+      "serial_number": "PKG-DM00067-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-067-02",
+      "batch_id": "batch-067",
+      "serial_number": "PKG-DM00067-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-067-03",
+      "batch_id": "batch-067",
+      "serial_number": "PKG-DM00067-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-068-01",
+      "batch_id": "batch-068",
+      "serial_number": "PKG-DM00068-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-068-02",
+      "batch_id": "batch-068",
+      "serial_number": "PKG-DM00068-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-068-03",
+      "batch_id": "batch-068",
+      "serial_number": "PKG-DM00068-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-069-01",
+      "batch_id": "batch-069",
+      "serial_number": "PKG-DM00069-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-069-02",
+      "batch_id": "batch-069",
+      "serial_number": "PKG-DM00069-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-069-03",
+      "batch_id": "batch-069",
+      "serial_number": "PKG-DM00069-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-070-01",
+      "batch_id": "batch-070",
+      "serial_number": "PKG-DM00070-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-070-02",
+      "batch_id": "batch-070",
+      "serial_number": "PKG-DM00070-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-070-03",
+      "batch_id": "batch-070",
+      "serial_number": "PKG-DM00070-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-071-01",
+      "batch_id": "batch-071",
+      "serial_number": "PKG-DM00071-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-071-02",
+      "batch_id": "batch-071",
+      "serial_number": "PKG-DM00071-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-071-03",
+      "batch_id": "batch-071",
+      "serial_number": "PKG-DM00071-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-072-01",
+      "batch_id": "batch-072",
+      "serial_number": "PKG-DM00072-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-072-02",
+      "batch_id": "batch-072",
+      "serial_number": "PKG-DM00072-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-072-03",
+      "batch_id": "batch-072",
+      "serial_number": "PKG-DM00072-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-073-01",
+      "batch_id": "batch-073",
+      "serial_number": "PKG-DM00073-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-073-02",
+      "batch_id": "batch-073",
+      "serial_number": "PKG-DM00073-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-073-03",
+      "batch_id": "batch-073",
+      "serial_number": "PKG-DM00073-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-074-01",
+      "batch_id": "batch-074",
+      "serial_number": "PKG-DM00074-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-074-02",
+      "batch_id": "batch-074",
+      "serial_number": "PKG-DM00074-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-074-03",
+      "batch_id": "batch-074",
+      "serial_number": "PKG-DM00074-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-075-01",
+      "batch_id": "batch-075",
+      "serial_number": "PKG-DM00075-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-075-02",
+      "batch_id": "batch-075",
+      "serial_number": "PKG-DM00075-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-075-03",
+      "batch_id": "batch-075",
+      "serial_number": "PKG-DM00075-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-076-01",
+      "batch_id": "batch-076",
+      "serial_number": "PKG-DM00076-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-076-02",
+      "batch_id": "batch-076",
+      "serial_number": "PKG-DM00076-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-076-03",
+      "batch_id": "batch-076",
+      "serial_number": "PKG-DM00076-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-077-01",
+      "batch_id": "batch-077",
+      "serial_number": "PKG-DM00077-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-077-02",
+      "batch_id": "batch-077",
+      "serial_number": "PKG-DM00077-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-077-03",
+      "batch_id": "batch-077",
+      "serial_number": "PKG-DM00077-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-078-01",
+      "batch_id": "batch-078",
+      "serial_number": "PKG-DM00078-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-078-02",
+      "batch_id": "batch-078",
+      "serial_number": "PKG-DM00078-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-078-03",
+      "batch_id": "batch-078",
+      "serial_number": "PKG-DM00078-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-079-01",
+      "batch_id": "batch-079",
+      "serial_number": "PKG-DM00079-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-079-02",
+      "batch_id": "batch-079",
+      "serial_number": "PKG-DM00079-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-079-03",
+      "batch_id": "batch-079",
+      "serial_number": "PKG-DM00079-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-080-01",
+      "batch_id": "batch-080",
+      "serial_number": "PKG-DM00080-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-080-02",
+      "batch_id": "batch-080",
+      "serial_number": "PKG-DM00080-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-080-03",
+      "batch_id": "batch-080",
+      "serial_number": "PKG-DM00080-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-081-01",
+      "batch_id": "batch-081",
+      "serial_number": "PKG-DM00081-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-081-02",
+      "batch_id": "batch-081",
+      "serial_number": "PKG-DM00081-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-081-03",
+      "batch_id": "batch-081",
+      "serial_number": "PKG-DM00081-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-082-01",
+      "batch_id": "batch-082",
+      "serial_number": "PKG-DM00082-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-082-02",
+      "batch_id": "batch-082",
+      "serial_number": "PKG-DM00082-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-082-03",
+      "batch_id": "batch-082",
+      "serial_number": "PKG-DM00082-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-083-01",
+      "batch_id": "batch-083",
+      "serial_number": "PKG-DM00083-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-083-02",
+      "batch_id": "batch-083",
+      "serial_number": "PKG-DM00083-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-083-03",
+      "batch_id": "batch-083",
+      "serial_number": "PKG-DM00083-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-084-01",
+      "batch_id": "batch-084",
+      "serial_number": "PKG-DM00084-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-084-02",
+      "batch_id": "batch-084",
+      "serial_number": "PKG-DM00084-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-084-03",
+      "batch_id": "batch-084",
+      "serial_number": "PKG-DM00084-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-085-01",
+      "batch_id": "batch-085",
+      "serial_number": "PKG-DM00085-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-085-02",
+      "batch_id": "batch-085",
+      "serial_number": "PKG-DM00085-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-085-03",
+      "batch_id": "batch-085",
+      "serial_number": "PKG-DM00085-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-086-01",
+      "batch_id": "batch-086",
+      "serial_number": "PKG-DM00086-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-086-02",
+      "batch_id": "batch-086",
+      "serial_number": "PKG-DM00086-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-086-03",
+      "batch_id": "batch-086",
+      "serial_number": "PKG-DM00086-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-087-01",
+      "batch_id": "batch-087",
+      "serial_number": "PKG-DM00087-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-087-02",
+      "batch_id": "batch-087",
+      "serial_number": "PKG-DM00087-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-087-03",
+      "batch_id": "batch-087",
+      "serial_number": "PKG-DM00087-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-088-01",
+      "batch_id": "batch-088",
+      "serial_number": "PKG-DM00088-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-088-02",
+      "batch_id": "batch-088",
+      "serial_number": "PKG-DM00088-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-088-03",
+      "batch_id": "batch-088",
+      "serial_number": "PKG-DM00088-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-089-01",
+      "batch_id": "batch-089",
+      "serial_number": "PKG-DM00089-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-089-02",
+      "batch_id": "batch-089",
+      "serial_number": "PKG-DM00089-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-089-03",
+      "batch_id": "batch-089",
+      "serial_number": "PKG-DM00089-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-090-01",
+      "batch_id": "batch-090",
+      "serial_number": "PKG-DM00090-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-090-02",
+      "batch_id": "batch-090",
+      "serial_number": "PKG-DM00090-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-090-03",
+      "batch_id": "batch-090",
+      "serial_number": "PKG-DM00090-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-091-01",
+      "batch_id": "batch-091",
+      "serial_number": "PKG-DM00091-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-091-02",
+      "batch_id": "batch-091",
+      "serial_number": "PKG-DM00091-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-091-03",
+      "batch_id": "batch-091",
+      "serial_number": "PKG-DM00091-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-092-01",
+      "batch_id": "batch-092",
+      "serial_number": "PKG-DM00092-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-092-02",
+      "batch_id": "batch-092",
+      "serial_number": "PKG-DM00092-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-092-03",
+      "batch_id": "batch-092",
+      "serial_number": "PKG-DM00092-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-093-01",
+      "batch_id": "batch-093",
+      "serial_number": "PKG-DM00093-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-093-02",
+      "batch_id": "batch-093",
+      "serial_number": "PKG-DM00093-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-093-03",
+      "batch_id": "batch-093",
+      "serial_number": "PKG-DM00093-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-094-01",
+      "batch_id": "batch-094",
+      "serial_number": "PKG-DM00094-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-094-02",
+      "batch_id": "batch-094",
+      "serial_number": "PKG-DM00094-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-094-03",
+      "batch_id": "batch-094",
+      "serial_number": "PKG-DM00094-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-095-01",
+      "batch_id": "batch-095",
+      "serial_number": "PKG-DM00095-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-095-02",
+      "batch_id": "batch-095",
+      "serial_number": "PKG-DM00095-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-095-03",
+      "batch_id": "batch-095",
+      "serial_number": "PKG-DM00095-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-096-01",
+      "batch_id": "batch-096",
+      "serial_number": "PKG-DM00096-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-096-02",
+      "batch_id": "batch-096",
+      "serial_number": "PKG-DM00096-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-096-03",
+      "batch_id": "batch-096",
+      "serial_number": "PKG-DM00096-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-097-01",
+      "batch_id": "batch-097",
+      "serial_number": "PKG-DM00097-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-097-02",
+      "batch_id": "batch-097",
+      "serial_number": "PKG-DM00097-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-097-03",
+      "batch_id": "batch-097",
+      "serial_number": "PKG-DM00097-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-098-01",
+      "batch_id": "batch-098",
+      "serial_number": "PKG-DM00098-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-098-02",
+      "batch_id": "batch-098",
+      "serial_number": "PKG-DM00098-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-098-03",
+      "batch_id": "batch-098",
+      "serial_number": "PKG-DM00098-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-099-01",
+      "batch_id": "batch-099",
+      "serial_number": "PKG-DM00099-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-099-02",
+      "batch_id": "batch-099",
+      "serial_number": "PKG-DM00099-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-099-03",
+      "batch_id": "batch-099",
+      "serial_number": "PKG-DM00099-03",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-100-01",
+      "batch_id": "batch-100",
+      "serial_number": "PKG-DM00100-01",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-100-02",
+      "batch_id": "batch-100",
+      "serial_number": "PKG-DM00100-02",
+      "identifier_type": "demo only"
+    },
+    {
+      "id": "pkg-100-03",
+      "batch_id": "batch-100",
+      "serial_number": "PKG-DM00100-03",
+      "identifier_type": "demo only"
+    }
+  ]
+}

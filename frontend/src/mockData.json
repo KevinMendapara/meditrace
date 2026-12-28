@@ -1,0 +1,13 @@
+{
+  "data_notice": "TEMPORARY FICTIONAL DEMONSTRATION DATA. Not official CDSCO information.",
+  "cdsco_alerts": [
+    {"id":"demo-alert-001","product_name":"Cefarin 500","manufacturer":"Northstar Remedies","batch_number":"CF24019","expiry_date":"2027-03-31","reporting_month":"April 2025","source":"Fictional demo alert ledger"},
+    {"id":"demo-alert-002","product_name":"Glycora 5","manufacturer":"Asterion Labs","batch_number":"GL24007","expiry_date":"2026-12-31","reporting_month":"June 2025","source":"Fictional demo alert ledger"}
+  ],
+  "medicines": [
+    {"id":"med-001","name":"Cefarin 500","strength":"500 mg","manufacturer":"Northstar Remedies","category":"Antibiotic","storage":"Store below 25°C in a dry place."},
+    {"id":"med-002","name":"Glycora 5","strength":"5 mg","manufacturer":"Asterion Labs","category":"Diabetes care","storage":"Protect from moisture."},
+    {"id":"med-003","name":"Cardiwell 20","strength":"20 mg","manufacturer":"Sapphire Therapeutics","category":"Cardiology","storage":"Store below 30°C."},
+    {"id":"med-004","name":"Relivex 10","strength":"10 mg","manufacturer":"Northstar Remedies","category":"General","storage":"Keep in original packaging."}
+  ]
+}
