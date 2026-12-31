@@ -12,6 +12,7 @@ class LoginRequest(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=1, max_length=128)
     role: str | None = None
+    unique_id: str | None = None
     access_code: str | None = Field(default=None, max_length=128)
 
 

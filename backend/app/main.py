@@ -388,14 +388,18 @@ def _require_workspace_code(role_code: str, access_code: str | None) -> None:
 
 @app.post("/api/auth/login")
 def login(body: LoginRequest, db: Session = Depends(get_db)):
+    role_code = (body.role or "consumer").strip().lower()
+    _require_workspace_code(role_code, body.access_code)
+
     user = db.execute(select(User).where(func.lower(User.email) == body.email.strip().lower())).scalar_one_or_none()
-    if not user or not verify_password(body.password, user.password_hash):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
-    if body.role and user.role.code != body.role:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=f"This account belongs to role '{user.role.code}', not '{body.role}'")
-    if user.status != "active":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=f"Account is {user.status}")
-    _require_workspace_code(user.role.code, body.access_code)
+    if not user:
+        # Prototype mode: allow any email & password by resolving the seeded user for the selected role
+        role_obj = db.execute(select(Role).where(Role.code == role_code)).scalar_one_or_none()
+        if not role_obj:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid role")
+        user = db.execute(select(User).where(User.role_id == role_obj.id)).scalars().first()
+    if not user or user.status != "active":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User account inactive or not found")
 
     user.last_login_at = datetime.now(timezone.utc)
     write_audit_log(db, action="USER_LOGIN", resource_type="user", resource_id=user.id, actor=user, details={"role": user.role.code})
