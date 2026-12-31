@@ -53,24 +53,24 @@ export function Layout({
         }`}
       >
         {/* Brand */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-100 px-4">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#087F78] text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            {!collapsed && (
+        <div className={`flex h-16 items-center border-b border-slate-100 ${collapsed ? 'justify-center px-2' : 'justify-between px-4'}`}>
+          {!collapsed && (
+            <div className="flex items-center gap-2.5 overflow-hidden">
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#087F78] text-white">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
               <div className="leading-tight">
                 <div className="text-base font-bold tracking-tight text-slate-900">MediTrace</div>
                 <div className="text-[11px] font-medium text-slate-500">
                   Medicine traceability
                 </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="grid h-7 w-7 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             aria-label="Toggle sidebar"
           >
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
