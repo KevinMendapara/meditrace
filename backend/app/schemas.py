@@ -12,6 +12,7 @@ class LoginRequest(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=1, max_length=128)
     role: str | None = None
+    access_code: str | None = Field(default=None, max_length=128)
 
 
 class RegisterRequest(BaseModel):
@@ -20,6 +21,7 @@ class RegisterRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=160)
     role: str = "consumer"
     phone: str | None = None
+    access_code: str | None = Field(default=None, max_length=128)
 
 
 class VerifyRequest(BaseModel):
@@ -150,6 +152,11 @@ class RecallCreate(BaseModel):
     reason: str = Field(min_length=5, max_length=1000)
     severity: str = "critical"
     action_required: str | None = None
+
+
+class RecallReviewRequest(BaseModel):
+    approved: bool
+    review_note: str | None = Field(default=None, max_length=1000)
 
 
 class AlertReviewRequest(BaseModel):

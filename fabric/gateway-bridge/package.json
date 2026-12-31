@@ -1,0 +1,13 @@
+{
+  "name": "meditrace-fabric-gateway-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.13.4",
+    "@hyperledger/fabric-gateway": "^1.7.1",
+    "dotenv": "^16.6.1"
+  }
+}

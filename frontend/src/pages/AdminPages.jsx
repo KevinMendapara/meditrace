@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { CheckCircle2, FileCheck2, RefreshCw, Shield, ShieldAlert, Upload, Users } from 'lucide-react';
+import { CheckCircle2, FileCheck2, RefreshCw, Shield, ShieldAlert, Upload, Users } from '../components/meditrace-icons';
 import { api } from '../lib/api';
 import { DataTable, StatCard, StatusPill } from '../components/ui';
 
@@ -52,6 +52,55 @@ export function AdminOverview({ dash, onNavigate }) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+export function AdminRecallReviewPage({ recalls, onRefresh, toast }) {
+  const pending = recalls.filter((r) => r.status === 'pending');
+  return (
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Recall approvals</h1>
+        <p className="mt-1 text-xs text-slate-500">Approving a recall marks the batch and packages recalled, holds retailer inventory, and creates retailer notifications.</p>
+      </div>
+      {pending.length === 0 ? <div className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">No recalls are waiting for review.</div> : null}
+      <DataTable data={pending} columns={[
+        { key: 'recall_code', label: 'Reference', render: (r) => <span className="font-mono font-bold">{r.recall_code}</span> },
+        { key: 'manufacturer', label: 'Manufacturer' },
+        { key: 'medicine_name', label: 'Medicine' },
+        { key: 'batch_number', label: 'Batch', render: (r) => <span className="font-mono">{r.batch_number}</span> },
+        { key: 'reason', label: 'Reason' },
+        { key: 'decision', label: 'Decision', noExport: true, sortable: false, render: (r) => <div className="flex gap-2">
+          <button onClick={async () => { try { const out = await api.reviewRecall(r.id, true); toast(`Recall approved; ${out.notified_retailers} retailer accounts notified.`); onRefresh(); } catch (err) { toast(err.message, 'error'); } }} className="rounded border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">Approve</button>
+          <button onClick={async () => { try { await api.reviewRecall(r.id, false); toast('Recall request rejected.'); onRefresh(); } catch (err) { toast(err.message, 'error'); } }} className="rounded border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-semibold text-red-700">Reject</button>
+        </div> },
+      ]} />
+    </div>
+  );
+}
+
+export function AdminComplaintReviewPage({ complaints, onRefresh, toast }) {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Customer reports</h1>
+        <p className="mt-1 text-xs text-slate-500">New reports are assigned to the first active platform reviewer and appear in that reviewer’s notification center.</p>
+      </div>
+      <DataTable data={complaints} columns={[
+        { key: 'complaint_code', label: 'Reference', render: (r) => <span className="font-mono font-bold">{r.complaint_code}</span> },
+        { key: 'product_name', label: 'Product' },
+        { key: 'batch_number', label: 'Batch', render: (r) => <span className="font-mono">{r.batch_number}</span> },
+        { key: 'severity', label: 'Severity', render: (r) => <StatusPill tone={r.severity === 'critical' || r.severity === 'high' ? 'danger' : 'warn'}>{r.severity}</StatusPill> },
+        { key: 'description', label: 'Customer report' },
+        { key: 'status', label: 'Status', render: (r) => <StatusPill>{r.status}</StatusPill> },
+        { key: 'action', label: 'Review', noExport: true, sortable: false, render: (r) => <div className="flex gap-1.5">
+          <select aria-label={`Status for ${r.complaint_code}`} defaultValue={r.status} id={`complaint-status-${r.id}`} className="h-8 rounded border border-slate-200 bg-white px-2 text-[11px]">
+            <option value="received">Received</option><option value="triage">Triage</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="closed">Closed</option>
+          </select>
+          <button onClick={async () => { const status = document.getElementById(`complaint-status-${r.id}`)?.value; try { await api.updateComplaint(r.id, { status }); toast(`Report ${r.complaint_code} updated.`); onRefresh(); } catch (err) { toast(err.message, 'error'); } }} className="rounded border border-[#087F78] px-2 py-1 text-[11px] font-semibold text-[#087F78]">Save</button>
+        </div> },
+      ]} />
     </div>
   );
 }
@@ -205,13 +254,16 @@ export function AdminUsersPage({ users, partners, onRefresh, toast }) {
 
 export function AdminAuditAndSyncPage({ auditLogs, suspicious, syncMeta, onSync, toast }) {
   const [chainResult, setChainResult] = useState(null);
+  const [fabricStatus, setFabricStatus] = useState(null);
+  const [fabricResult, setFabricResult] = useState(null);
+  const latestAuditId = auditLogs?.[0]?.id;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Audit Chain, Sync &amp; Suspicious Activity</h1>
-          <p className="mt-1 text-xs text-slate-500">Tamper-evident SHA-256 hash-chained audit logs (extensible to Hyperledger Fabric).</p>
+          <p className="mt-1 text-xs text-slate-500">Tamper-evident SHA-256 audit chain with optional Hyperledger Fabric anchoring.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={onSync} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#087F78]">
@@ -238,6 +290,39 @@ export function AdminAuditAndSyncPage({ auditLogs, suspicious, syncMeta, onSync,
           </div>
         </div>
       )}
+
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold text-slate-900">Hyperledger Fabric</h2>
+            <p className="mt-1 text-xs text-slate-500">Anchors the latest audit ID and digest only. No personal or medicine details are sent.</p>
+            <p className={`mt-2 text-xs font-semibold ${fabricStatus?.connected ? 'text-emerald-700' : 'text-amber-700'}`}>
+              {fabricStatus ? (fabricStatus.connected ? 'Network connected' : (fabricStatus.message || 'Network not connected')) : 'Connection not checked'}
+            </p>
+            {fabricResult && <p className="mt-1 text-xs text-slate-600">{fabricResult}</p>}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={async () => {
+              try { setFabricStatus(await api.adminFabricStatus()); }
+              catch (error) { setFabricStatus({ connected: false, message: error.message }); }
+            }} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-[#087F78]">Check connection</button>
+            <button disabled={!latestAuditId} onClick={async () => {
+              try {
+                const result = await api.adminFabricAnchor(latestAuditId);
+                setFabricResult(`Audit #${result.audit_id} anchored to Fabric.`);
+                toast('Latest audit event anchored to Fabric.', 'success');
+              } catch (error) { setFabricResult(error.message); toast('Fabric anchor failed.', 'error'); }
+            }} className="rounded-lg bg-[#087F78] px-3 py-2 text-xs font-semibold text-white hover:bg-[#066660] disabled:cursor-not-allowed disabled:opacity-50">Anchor latest audit</button>
+            <button disabled={!latestAuditId} onClick={async () => {
+              try {
+                const result = await api.adminFabricVerify(latestAuditId);
+                setFabricResult(result.verified ? `Audit #${result.audit_id} matches its Fabric anchor.` : `Audit #${result.audit_id} does not match its Fabric anchor.`);
+                toast(result.verified ? 'Fabric anchor verified.' : 'Fabric anchor mismatch.', result.verified ? 'success' : 'error');
+              } catch (error) { setFabricResult(error.message); toast('Fabric verification failed.', 'error'); }
+            }} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-[#087F78] disabled:cursor-not-allowed disabled:opacity-50">Verify latest anchor</button>
+          </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Offline Alert Count" value={syncMeta?.alert_count ?? 0} delta={`Version ${syncMeta?.version_tag || '—'}`} icon={RefreshCw} />

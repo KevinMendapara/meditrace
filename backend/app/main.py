@@ -10,7 +10,7 @@ Features:
   - Real extracted CDSCO alert dataset with admin staging, PDF upload & approval workflow
   - Full CRUD for Consumer, Retailer, Wholesaler (with simulated RFID clearly labelled),
     Manufacturer, and Super Admin
-  - Tamper-evident SHA-256 hash-chained audit logs (extensible to Hyperledger Fabric)
+  - Tamper-evident SHA-256 hash-chained audit logs with optional Hyperledger Fabric anchoring
   - Offline sync delta endpoint exposing public key + approved alerts + demo registry snapshot
 """
 
@@ -18,11 +18,13 @@ from __future__ import annotations
 
 import csv
 import io
+import hmac
 import json
 import secrets
 import shutil
 import tempfile
 import uuid
+from urllib.parse import quote
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
@@ -32,6 +34,7 @@ from typing import Any
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+import httpx
 from sqlalchemy import desc, func, or_, select
 from sqlalchemy.orm import Session
 
@@ -40,9 +43,17 @@ from app.config import (
     APP_VERSION,
     CORS_ORIGINS,
     DATABASE_URL,
+    FABRIC_BRIDGE_TOKEN,
+    FABRIC_BRIDGE_URL,
     MAX_UPLOAD_BYTES,
     QR_LIMIT_NOTICE,
     QR_OUTPUT_DIR,
+    ROLE_ACCESS_CODES,
+    SEED_DEMO_DATA,
+    SUPABASE_SERVICE_ROLE_KEY,
+    SUPABASE_STORAGE_BUCKET,
+    SUPABASE_URL,
+    USE_SUPABASE_STORAGE,
     UPLOAD_DIR,
 )
 from app.database import Base, SessionLocal, engine, get_db
@@ -85,6 +96,7 @@ from app.schemas import (
     PurchaseCreate,
     QuarantineAction,
     RecallCreate,
+    RecallReviewRequest,
     RegisterRequest,
     RfidRegisterRequest,
     RfidSimulateScanRequest,
@@ -108,7 +120,7 @@ from app.security import (
     verify_password,
     write_audit_log,
 )
-from app.seed import seed_database
+from app.seed import ensure_roles, seed_database
 from app.verification import normalize_batch_ocr, run_verification
 
 ALLOWED_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
@@ -121,7 +133,10 @@ async def lifespan(_app: FastAPI):
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
-        seed_database(db)
+        if SEED_DEMO_DATA:
+            seed_database(db)
+        else:
+            ensure_roles(db)
     yield
 
 
@@ -132,7 +147,7 @@ app = FastAPI(
         "End-to-end pharmaceutical verification & supply chain management API "
         "for INCURSION 2027 (Track FH-2 Health). "
         "Note: QR verification alone does not prove physical medicine authenticity or safety. "
-        "RFID hardware and blockchain anchoring are simulated/extensible in this prototype."
+        "RFID hardware is simulated. Hyperledger Fabric anchoring requires a separately configured Fabric network."
     ),
     lifespan=lifespan,
 )
@@ -172,11 +187,41 @@ def _save_validated_upload(file: UploadFile, subdir: str, allowed_types: set[str
     if len(data) == 0:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Uploaded file is empty")
     digest = sha256_hex(data)
-    target_dir = UPLOAD_DIR / subdir
-    target_dir.mkdir(parents=True, exist_ok=True)
     safe_name = f"{uuid.uuid4().hex}{ext}"
-    (target_dir / safe_name).write_bytes(data)
-    return f"{subdir}/{safe_name}", digest, len(data)
+    storage_path = f"{subdir}/{safe_name}"
+    if USE_SUPABASE_STORAGE:
+        url = f"{SUPABASE_URL}/storage/v1/object/{quote(SUPABASE_STORAGE_BUCKET, safe='')}/{quote(storage_path, safe='/')}"
+        try:
+            response = httpx.post(url, content=data, headers={
+                "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+                "apikey": SUPABASE_SERVICE_ROLE_KEY,
+                "Content-Type": file.content_type or "application/octet-stream",
+                "x-upsert": "false",
+            }, timeout=30)
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=502, detail="Persistent upload storage is unavailable") from exc
+    else:
+        target_dir = UPLOAD_DIR / subdir
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (target_dir / safe_name).write_bytes(data)
+    return storage_path, digest, len(data)
+
+
+def _read_stored_upload(storage_path: str) -> bytes:
+    """Read an upload from the configured private object store or local dev disk."""
+    if USE_SUPABASE_STORAGE:
+        url = f"{SUPABASE_URL}/storage/v1/object/{quote(SUPABASE_STORAGE_BUCKET, safe='')}/{quote(storage_path, safe='/')}"
+        try:
+            response = httpx.get(url, headers={"Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}", "apikey": SUPABASE_SERVICE_ROLE_KEY}, timeout=30)
+            response.raise_for_status()
+            return response.content
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=404, detail="File not found") from exc
+    target = (UPLOAD_DIR / storage_path).resolve()
+    if not str(target).startswith(str(UPLOAD_DIR.resolve())) or not target.is_file():
+        raise HTTPException(status_code=404, detail="File not found")
+    return target.read_bytes()
 
 
 def _user_summary(user: User) -> dict[str, Any]:
@@ -333,6 +378,14 @@ def sync_delta(
 # Authentication & Notifications
 # ===========================================================================
 
+def _require_workspace_code(role_code: str, access_code: str | None) -> None:
+    if role_code not in ROLE_ACCESS_CODES:
+        return
+    expected = ROLE_ACCESS_CODES[role_code]
+    if not expected or not access_code or not hmac.compare_digest(access_code.strip(), expected):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="A valid workspace code is required for this partner domain")
+
+
 @app.post("/api/auth/login")
 def login(body: LoginRequest, db: Session = Depends(get_db)):
     user = db.execute(select(User).where(func.lower(User.email) == body.email.strip().lower())).scalar_one_or_none()
@@ -342,27 +395,27 @@ def login(body: LoginRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=f"This account belongs to role '{user.role.code}', not '{body.role}'")
     if user.status != "active":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=f"Account is {user.status}")
+    _require_workspace_code(user.role.code, body.access_code)
 
     user.last_login_at = datetime.now(timezone.utc)
     write_audit_log(db, action="USER_LOGIN", resource_type="user", resource_id=user.id, actor=user, details={"role": user.role.code})
     db.commit()
 
-    return {
-        "access_token": create_access_token(user),
-        "token_type": "bearer",
-        "user": _user_summary(user),
-    }
+    return {"access_token": create_access_token(user), "token_type": "bearer", "user": _user_summary(user)}
 
 
 @app.post("/api/auth/register", status_code=201)
 def register(body: RegisterRequest, db: Session = Depends(get_db)):
-    # Public self-registration is restricted to consumer only; elevated roles require Admin provisioning
-    if body.role != "consumer":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Self-registration is available for Consumer accounts only. Contact an administrator for partner roles.")
+    if body.role != "consumer" and body.role not in ROLE_ACCESS_CODES:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This account type cannot self-register")
+    if body.role in ROLE_ACCESS_CODES:
+        _require_workspace_code(body.role, body.access_code)
     existing = db.execute(select(User).where(func.lower(User.email) == body.email.strip().lower())).scalar_one_or_none()
     if existing:
         raise HTTPException(status_code=409, detail="Email is already registered")
-    role = db.execute(select(Role).where(Role.code == "consumer")).scalar_one()
+    role = db.execute(select(Role).where(Role.code == body.role)).scalar_one_or_none()
+    if not role:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid account type")
     user = User(
         role_id=role.id,
         email=body.email.strip().lower(),
@@ -374,7 +427,7 @@ def register(body: RegisterRequest, db: Session = Depends(get_db)):
     )
     db.add(user)
     db.flush()
-    write_audit_log(db, action="USER_REGISTERED", resource_type="user", resource_id=user.id, actor=user)
+    write_audit_log(db, action="USER_REGISTERED", resource_type="user", resource_id=user.id, actor=user, details={"role": body.role})
     db.commit()
     return {"access_token": create_access_token(user), "token_type": "bearer", "user": _user_summary(user)}
 
@@ -490,14 +543,32 @@ def demo_samples(db: Session = Depends(get_db)):
 
 
 @app.get("/api/uploads/{subdir}/{filename}")
-def serve_upload(subdir: str, filename: str, _user: User = Depends(get_current_user)):
+def serve_upload(subdir: str, filename: str, _user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     # Strict path traversal guard
     if subdir not in {"complaints", "reports", "cdsco_pdfs"} or "/" in filename or ".." in filename:
         raise HTTPException(status_code=400, detail="Invalid file path")
-    target = (UPLOAD_DIR / subdir / filename).resolve()
-    if not str(target).startswith(str(UPLOAD_DIR.resolve())) or not target.exists():
-        raise HTTPException(status_code=404, detail="File not found")
-    return FileResponse(target)
+    if subdir == "cdsco_pdfs" and _user.role.code != "admin":
+        raise HTTPException(status_code=403, detail="Administrator access required")
+    storage_path = f"{subdir}/{filename}"
+    if subdir == "complaints":
+        complaint = db.execute(select(Complaint).where(Complaint.attachment_path == storage_path)).scalars().first()
+        if not complaint:
+            raise HTTPException(status_code=404, detail="File not found")
+        allowed = complaint.reporter_user_id == _user.id or (
+            _user.role.code == "admin" and complaint.assigned_to == _user.id
+        ) or (
+            _user.role.code == "manufacturer" and complaint.manufacturer_id is not None
+            and db.execute(select(Manufacturer.id).where(Manufacturer.id == complaint.manufacturer_id, Manufacturer.user_id == _user.id)).scalar_one_or_none() is not None
+        )
+        if not allowed:
+            raise HTTPException(status_code=403, detail="You do not have access to this report attachment")
+    if subdir == "reports" and _user.role.code != "admin":
+        report = db.execute(select(QualityReport).where(QualityReport.storage_path == storage_path)).scalars().first()
+        if not report or report.batch.medicine.manufacturer.user_id != _user.id:
+            raise HTTPException(status_code=403, detail="You do not have access to this quality report")
+    data = _read_stored_upload(storage_path)
+    media_type = "application/pdf" if filename.lower().endswith(".pdf") else ("image/png" if filename.lower().endswith(".png") else "image/jpeg")
+    return StreamingResponse(io.BytesIO(data), media_type=media_type, headers={"Content-Disposition": f'inline; filename="{filename}"'})
 
 
 @app.get("/api/qr-codes")
@@ -1335,26 +1406,59 @@ def create_recall(body: RecallCreate, user: User = Depends(require_roles("manufa
     batch = db.get(Batch, body.batch_id)
     if not batch:
         raise HTTPException(status_code=404, detail="Batch not found")
+    if user.role.code == "manufacturer" and batch.medicine.manufacturer.user_id != user.id:
+        raise HTTPException(status_code=403, detail="You can only submit a recall for your own batch")
+    reviewers = db.execute(select(User).join(Role).where(Role.code == "admin", User.status == "active").order_by(User.id)).scalars().all()
+    if not reviewers:
+        raise HTTPException(status_code=503, detail="No active recall reviewer is configured")
     code = f"RCL-{datetime.now(timezone.utc).strftime('%Y%m%d')}-{secrets.token_hex(2).upper()}"
-    batch.status = "recalled"
-    for pkg in batch.packages:
-        pkg.status = "recalled"
     recall = Recall(
         recall_code=code, manufacturer_id=batch.medicine.manufacturer_id,
         batch_id=batch.id, reason=body.reason, severity=body.severity,
-        status="active", action_required=body.action_required or "Stop dispensing and quarantine immediately.",
+        status="pending", action_required=body.action_required or "Hold stock if safety is uncertain; await reviewer decision.",
         created_by=user.id,
     )
     db.add(recall)
-    # Notify all retailers holding this batch
-    invs = db.execute(select(Inventory).where(Inventory.batch_id == batch.id)).scalars().all()
-    for inv in invs:
-        inv.quarantine_status = "held"
-        if inv.retailer.user_id:
-            db.add(Notification(user_id=inv.retailer.user_id, kind="recall", severity="critical", title=f"Recall: {batch.batch_number}", body=body.reason, resource_type="recall", resource_id=batch.id))
-    write_audit_log(db, action="RECALL_CREATED", resource_type="recall", resource_id=code, actor=user, details={"batch_number": batch.batch_number})
+    db.flush()
+    for reviewer in reviewers:
+        db.add(Notification(user_id=reviewer.id, kind="recall_review", severity=body.severity, title=f"Recall needs review: {batch.batch_number}", body=f"{user.full_name} submitted a recall for {batch.medicine.name}. {body.reason}", resource_type="recall", resource_id=recall.id))
+    write_audit_log(db, action="RECALL_SUBMITTED_FOR_REVIEW", resource_type="recall", resource_id=code, actor=user, details={"batch_number": batch.batch_number})
     db.commit()
-    return {"id": recall.id, "recall_code": code, "batch_status": batch.status}
+    return {"id": recall.id, "recall_code": code, "status": recall.status, "batch_status": batch.status}
+
+
+@app.post("/api/admin/recalls/{recall_id}/review")
+def review_recall(recall_id: int, body: RecallReviewRequest, admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    recall = db.get(Recall, recall_id)
+    if not recall:
+        raise HTTPException(status_code=404, detail="Recall not found")
+    if recall.status != "pending":
+        raise HTTPException(status_code=409, detail="Only pending recalls can be reviewed")
+    if not body.approved:
+        recall.status = "rejected"
+        if recall.created_by:
+            db.add(Notification(user_id=recall.created_by, kind="recall_review", severity="warning", title=f"Recall request {recall.recall_code} was not approved", body=body.review_note or "The reviewer did not approve this recall request.", resource_type="recall", resource_id=recall.id))
+        write_audit_log(db, action="RECALL_REJECTED", resource_type="recall", resource_id=recall.recall_code, actor=admin, details={"note": body.review_note or ""})
+        db.commit()
+        return {"id": recall.id, "status": recall.status}
+
+    batch = db.get(Batch, recall.batch_id)
+    batch.status = "recalled"
+    for pkg in batch.packages:
+        pkg.status = "recalled"
+    recall.status = "active"
+    if recall.created_by:
+        db.add(Notification(user_id=recall.created_by, kind="recall_review", severity="critical", title=f"Recall {recall.recall_code} approved", body="The recall is active. Affected retailer accounts have been notified and their inventory is held.", resource_type="recall", resource_id=recall.id))
+    notified = set()
+    for inv in db.execute(select(Inventory).where(Inventory.batch_id == batch.id)).scalars().all():
+        inv.quarantine_status = "held"
+        retailer_user_id = inv.retailer.user_id if inv.retailer else None
+        if retailer_user_id and retailer_user_id not in notified:
+            notified.add(retailer_user_id)
+            db.add(Notification(user_id=retailer_user_id, kind="recall", severity="critical", title=f"Approved recall: {batch.batch_number}", body=f"Recall {recall.recall_code} was approved. Stop dispensing and quarantine affected stock. {recall.reason}", resource_type="recall", resource_id=recall.id))
+    write_audit_log(db, action="RECALL_APPROVED", resource_type="recall", resource_id=recall.recall_code, actor=admin, details={"batch_number": batch.batch_number, "note": body.review_note or ""})
+    db.commit()
+    return {"id": recall.id, "status": recall.status, "notified_retailers": len(notified)}
 
 
 # ===========================================================================
@@ -1364,7 +1468,11 @@ def create_recall(body: RecallCreate, user: User = Depends(require_roles("manufa
 @app.get("/api/complaints")
 def list_complaints(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     stmt = select(Complaint).order_by(desc(Complaint.created_at)).limit(100)
-    if user.role.code == "consumer":
+    if user.role.code == "admin":
+        stmt = stmt.where(Complaint.assigned_to == user.id)
+    elif user.role.code == "manufacturer":
+        stmt = stmt.where(Complaint.manufacturer_id == select(Manufacturer.id).where(Manufacturer.user_id == user.id).scalar_subquery())
+    else:
         stmt = stmt.where(Complaint.reporter_user_id == user.id)
     rows = db.execute(stmt).scalars().all()
     return [
@@ -1373,6 +1481,7 @@ def list_complaints(user: User = Depends(get_current_user), db: Session = Depend
             "batch_number": c.batch_number, "category": c.category, "severity": c.severity,
             "description": c.description, "attachment_path": c.attachment_path,
             "attachment_sha256": c.attachment_sha256, "status": c.status,
+            "assigned_to": c.assigned_to,
             "resolution_notes": c.resolution_notes, "created_at": c.created_at.isoformat(),
         }
         for c in rows
@@ -1392,6 +1501,9 @@ def create_complaint(
 ):
     attachment_path = None
     attachment_sha = None
+    reviewer = db.execute(select(User).join(Role).where(Role.code == "admin", User.status == "active").order_by(User.id)).scalars().first()
+    if not reviewer:
+        raise HTTPException(status_code=503, detail="No active report reviewer is configured")
     if image and image.filename:
         attachment_path, attachment_sha, _ = _save_validated_upload(image, "complaints", ALLOWED_IMAGE_TYPES)
     batch = db.execute(select(Batch).where(Batch.batch_number_norm == normalize_batch_ocr(batch_number))).scalars().first()
@@ -1404,11 +1516,16 @@ def create_complaint(
         category=category, severity=severity, description=description.strip(),
         attachment_path=attachment_path, attachment_sha256=attachment_sha, status="received",
     )
+    cmp.assigned_to = reviewer.id if reviewer else None
     db.add(cmp)
     db.flush()
+    if reviewer:
+        db.add(Notification(user_id=reviewer.id, kind="complaint", severity=severity if severity in {"low", "medium", "high", "critical"} else "medium", title=f"Customer report {code} needs review", body=f"{product_name.strip()} · batch {batch_number.strip()}. {description.strip()[:500]}", resource_type="complaint", resource_id=cmp.id))
+    if batch and batch.medicine.manufacturer.user_id:
+        db.add(Notification(user_id=batch.medicine.manufacturer.user_id, kind="complaint", severity="warning", title=f"Customer report for {batch_number.strip()}", body=f"A customer report was received and assigned to the platform reviewer. Reference {code}.", resource_type="complaint", resource_id=cmp.id))
     write_audit_log(db, action="COMPLAINT_CREATED", resource_type="complaint", resource_id=code, actor=user, details={"batch_number": batch_number})
     db.commit()
-    return {"id": cmp.id, "complaint_code": code, "status": cmp.status, "attachment_path": attachment_path}
+    return {"id": cmp.id, "complaint_code": code, "status": cmp.status, "assigned_reviewer": reviewer.full_name if reviewer else None, "attachment_path": attachment_path}
 
 
 @app.patch("/api/complaints/{complaint_id}")
@@ -1421,6 +1538,10 @@ def update_complaint(
     cmp = db.get(Complaint, complaint_id)
     if not cmp:
         raise HTTPException(status_code=404, detail="Complaint not found")
+    if user.role.code == "admin" and cmp.assigned_to != user.id:
+        raise HTTPException(status_code=403, detail="This report is assigned to another reviewer")
+    if user.role.code == "manufacturer" and (cmp.manufacturer_id is None or db.execute(select(Manufacturer.id).where(Manufacturer.id == cmp.manufacturer_id, Manufacturer.user_id == user.id)).scalar_one_or_none() is None):
+        raise HTTPException(status_code=403, detail="This report is not assigned to your manufacturer account")
     cmp.status = body.status
     if body.resolution_notes is not None:
         cmp.resolution_notes = body.resolution_notes
@@ -1513,7 +1634,7 @@ def admin_upload_cdsco_pdf(file: UploadFile = File(...), admin: User = Depends(r
     if not (file.filename or "").lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are accepted")
     storage_path, digest, size = _save_validated_upload(file, "cdsco_pdfs", {"application/pdf"})
-    saved_pdf = UPLOAD_DIR / storage_path
+    pdf_bytes = _read_stored_upload(storage_path)
 
     import sys
     scripts_dir = str(Path(__file__).resolve().parents[2] / "scripts")
@@ -1521,7 +1642,13 @@ def admin_upload_cdsco_pdf(file: UploadFile = File(...), admin: User = Depends(r
         sys.path.insert(0, scripts_dir)
     import extract_cdsco
 
-    extracted, st = extract_cdsco.extract_pdf(saved_pdf, set())
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp_pdf:
+        tmp_pdf.write(pdf_bytes)
+        saved_pdf = Path(tmp_pdf.name)
+    try:
+        extracted, st = extract_cdsco.extract_pdf(saved_pdf, set())
+    finally:
+        saved_pdf.unlink(missing_ok=True)
     staged_count = 0
     for r in extracted:
         if db.execute(select(CdscoAlert).where(CdscoAlert.record_uid == r["record_uid"])).scalar_one_or_none():
@@ -1582,6 +1709,61 @@ def admin_audit_logs(limit: int = Query(default=100, ge=1, le=500), _admin: User
 @app.get("/api/admin/audit-verify")
 def admin_verify_audit(_admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
     return verify_audit_chain(db)
+
+
+@app.get("/api/admin/fabric/status")
+def admin_fabric_status(_admin: User = Depends(require_roles("admin"))):
+    if not FABRIC_BRIDGE_URL or not FABRIC_BRIDGE_TOKEN:
+        return {"configured": False, "connected": False, "message": "Fabric Gateway bridge is not configured"}
+    try:
+        response = httpx.get(f"{FABRIC_BRIDGE_URL}/health", timeout=3.0)
+        response.raise_for_status()
+        bridge_status = response.json()
+        return {"configured": True, "connected": bool(bridge_status.get("ok")), "bridge": bridge_status}
+    except (httpx.HTTPError, ValueError) as exc:
+        return {"configured": True, "connected": False, "message": str(exc)}
+
+
+@app.post("/api/admin/fabric/anchor/{audit_id}")
+def admin_fabric_anchor(audit_id: int, _admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    if not FABRIC_BRIDGE_URL or not FABRIC_BRIDGE_TOKEN:
+        raise HTTPException(status_code=503, detail="Fabric Gateway bridge is not configured")
+    event = db.get(AuditLog, audit_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Audit event not found")
+    try:
+        response = httpx.post(
+            f"{FABRIC_BRIDGE_URL}/anchor",
+            headers={"Authorization": f"Bearer {FABRIC_BRIDGE_TOKEN}"},
+            json={"eventId": str(event.id), "eventHash": event.event_hash},
+            timeout=15.0,
+        )
+        response.raise_for_status()
+        result = response.json()
+        return {"ok": True, "audit_id": event.id, "event_hash": event.event_hash, "fabric": result}
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail=f"Fabric anchor failed: {exc}") from exc
+
+
+@app.get("/api/admin/fabric/verify/{audit_id}")
+def admin_fabric_verify(audit_id: int, _admin: User = Depends(require_roles("admin")), db: Session = Depends(get_db)):
+    if not FABRIC_BRIDGE_URL or not FABRIC_BRIDGE_TOKEN:
+        raise HTTPException(status_code=503, detail="Fabric Gateway bridge is not configured")
+    event = db.get(AuditLog, audit_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Audit event not found")
+    try:
+        response = httpx.post(
+            f"{FABRIC_BRIDGE_URL}/verify",
+            headers={"Authorization": f"Bearer {FABRIC_BRIDGE_TOKEN}"},
+            json={"eventId": str(event.id), "eventHash": event.event_hash},
+            timeout=15.0,
+        )
+        response.raise_for_status()
+        result = response.json()
+        return {"ok": True, "audit_id": event.id, "verified": bool(result.get("anchored")), "fabric": result}
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail=f"Fabric verification failed: {exc}") from exc
 
 
 @app.get("/api/admin/suspicious-activity")

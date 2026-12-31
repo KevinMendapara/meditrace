@@ -190,6 +190,15 @@ def seed_cdsco_alerts(db: Session) -> dict[str, int]:
     return {"imported": imported, "approved": approved, "staged": staged}
 
 
+def ensure_roles(db: Session) -> None:
+    """Create the small RBAC role catalog without creating demo accounts or data."""
+    existing = set(db.execute(select(Role.code)).scalars().all())
+    for code, display, desc, perms in ROLE_DEFS:
+        if code not in existing:
+            db.add(Role(code=code, display_name=display, description=desc, permissions=perms))
+    db.commit()
+
+
 def seed_database(db: Session) -> dict[str, int]:
     """Seed the entire MediTrace database if empty (idempotent)."""
     existing_roles = db.execute(select(func.count(Role.id))).scalar_one()
@@ -312,62 +321,61 @@ def seed_database(db: Session) -> dict[str, int]:
         wholesalers.append(w)
     db.flush()
 
-    # 6. 30 Medicines
+    # 6. 30 Medicines sourced directly from extracted CDSCO dataset
+    cdsco_rows = []
+    if CDSCO_PROCESSED_JSON.exists():
+        cdsco_rows = json.loads(CDSCO_PROCESSED_JSON.read_text(encoding="utf-8"))
+
     medicines: list[Medicine] = []
-    for idx, spec in enumerate(DEMO_MED_CATALOG):
-        name, generic, strength, form, cat, storage, info, contra, warn = spec
+    seen_med_names: set[str] = set()
+    for r in cdsco_rows:
+        pname = r.get("product_name_original", "").strip()
+        if not pname or pname.lower() in seen_med_names:
+            continue
+        seen_med_names.add(pname.lower())
+        idx = len(medicines)
         mfr = manufacturers[idx % len(manufacturers)]
         med = Medicine(
             manufacturer_id=mfr.id,
-            product_code=f"MED-{idx+1:03d}",
-            name=name,
-            generic_name=generic,
-            strength=strength,
-            dosage_form=form,
-            category=cat,
-            storage_instructions=storage,
-            official_info_summary=info,
-            contraindications=contra,
-            warnings=warn,
+            product_code=f"CDSCO-{idx+1:03d}",
+            name=pname[:180],
+            generic_name=pname[:180],
+            strength="As per CDSCO label",
+            dosage_form="Tablet / Injection",
+            category=r.get("alert_type", "NSQ_CENTRAL"),
+            storage_instructions="Store as directed on official pack label.",
+            official_info_summary=f"CDSCO {r.get('alert_type', 'NSQ')} record ({r.get('reporting_label', '')}) — {r.get('source_file', '')} p.{r.get('source_page', '')}.",
+            contraindications="Consult physician / pharmacist.",
+            warnings=r.get("reason_for_failure") or "Check CDSCO alert status before dispensing.",
             gtin=f"089012345{idx+1:04d}0",
             status="active",
-            is_demo=True,
+            is_demo=False,
         )
         db.add(med)
         medicines.append(med)
+        if len(medicines) >= 30:
+            break
     db.flush()
 
-    # 7. 100 Batches (include explicit active, expiring soon, expired, recalled demos)
+    # 7. 100 Batches sourced directly from extracted CDSCO dataset
     today = date.today()
     batches: list[Batch] = []
-    for i in range(1, 101):
-        med = medicines[(i - 1) % len(medicines)]
-        if i == 1:
-            bnum = "CF25071"  # Primary VALID demo batch
-            mfg, exp, bstatus = today - timedelta(days=120), today + timedelta(days=540), "active"
-        elif i == 2:
-            bnum = "CF24001-EXP"  # Primary EXPIRED demo batch
-            mfg, exp, bstatus = today - timedelta(days=900), today - timedelta(days=90), "expired"
-        elif i == 3:
-            bnum = "PG25019-RCL"  # Primary RECALLED demo batch
-            mfg, exp, bstatus = today - timedelta(days=180), today + timedelta(days=360), "recalled"
-        elif i == 4:
-            bnum = "PY25042-SOON"  # Expiring within 45 days
-            mfg, exp, bstatus = today - timedelta(days=320), today + timedelta(days=40), "active"
-        else:
-            bnum = f"MT{med.product_code[-2:]}{i:04d}"
-            mfg_days_ago = rng.randint(60, 420)
-            mfg = today - timedelta(days=mfg_days_ago)
-            if i % 14 == 0:
-                exp = today - timedelta(days=rng.randint(15, 180))
-                bstatus = "expired"
-            elif i % 19 == 0:
-                exp = today + timedelta(days=rng.randint(15, 75))
-                bstatus = "active"
-            else:
-                exp = today + timedelta(days=rng.randint(180, 720))
-                bstatus = "active"
-
+    med_by_name = {m.name.lower(): m for m in medicines}
+    seen_batch_keys: set[tuple[int, str]] = set()
+    for r in cdsco_rows:
+        if len(batches) >= 100:
+            break
+        pname = r.get("product_name_original", "").strip().lower()
+        med = med_by_name.get(pname) or medicines[len(batches) % len(medicines)]
+        bnum = r.get("batch_number_original", "").strip()
+        if not bnum or (med.id, bnum) in seen_batch_keys:
+            continue
+        seen_batch_keys.add((med.id, bnum))
+        mfg = _parse_iso_date(r.get("manufacture_date")) or (today - timedelta(days=180))
+        exp = _parse_iso_date(r.get("expiry_date")) or (today + timedelta(days=365))
+        if exp < mfg:
+            mfg = exp - timedelta(days=365)
+        bstatus = "expired" if exp < today else "active"
         batch = Batch(
             medicine_id=med.id,
             batch_number=bnum,
@@ -376,8 +384,8 @@ def seed_database(db: Session) -> dict[str, int]:
             expiry_date=exp,
             quantity_manufactured=rng.randint(500, 5000),
             status=bstatus,
-            source_record_ref=f"DEMO-MFG-LOG-{i:04d}",
-            is_demo=True,
+            source_record_ref=f"{r.get('source_file', '')} p.{r.get('source_page', '')}",
+            is_demo=False,
         )
         db.add(batch)
         batches.append(batch)

@@ -459,7 +459,7 @@ class Recall(Base):
     batch_id: Mapped[int] = mapped_column(ForeignKey("batches.id", ondelete="RESTRICT"), nullable=False, index=True)
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     severity: Mapped[str] = mapped_column(String(24), default="critical", nullable=False)  # info, warning, critical
-    status: Mapped[str] = mapped_column(String(24), default="active", nullable=False)  # draft, active, closed
+    status: Mapped[str] = mapped_column(String(24), default="active", nullable=False)  # pending, active, rejected, closed
     action_required: Mapped[str | None] = mapped_column(Text)
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)

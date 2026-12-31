@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Volume2,
   X,
-} from 'lucide-react';
+} from './meditrace-icons';
 import { speakVerificationAlert } from '../lib/i18n';
 
 export function StatusPill({ children, tone }) {
@@ -41,7 +41,7 @@ export function StatusPill({ children, tone }) {
   }
 
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cls}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-medium ${cls}`}>
       {children}
     </span>
   );
@@ -49,22 +49,22 @@ export function StatusPill({ children, tone }) {
 
 export function StatCard({ label, value, delta, icon: Icon, tone = 'teal' }) {
   const iconMap = {
-    teal: 'bg-[#EEF9F8] text-[#087F78]',
-    amber: 'bg-amber-50 text-[#D97706]',
-    blue: 'bg-blue-50 text-[#2563EB]',
-    red: 'bg-red-50 text-[#DC2626]',
+    teal: 'bg-slate-100 text-slate-600',
+    amber: 'bg-amber-50 text-amber-700',
+    blue: 'bg-slate-100 text-slate-600',
+    red: 'bg-red-50 text-red-700',
   };
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card transition hover:border-slate-300">
+    <div className="rounded-lg border border-slate-200 bg-white px-4 py-3.5">
       <div className="flex items-start justify-between gap-3">
         <span className="text-xs font-medium text-slate-500">{label}</span>
         {Icon && (
-          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${iconMap[tone] || iconMap.teal}`}>
-            <Icon className="h-[18px] w-[18px]" />
+          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${iconMap[tone] || iconMap.teal}`}>
+            <Icon className="h-4 w-4" />
           </span>
         )}
       </div>
-      <div className="mt-2.5 text-2xl font-bold tracking-tight text-[#0F172A]">{value}</div>
+      <div className="mt-1.5 text-[22px] font-semibold tracking-tight text-[#101828]">{value}</div>
       {delta && <div className="mt-1 text-xs text-slate-500">{delta}</div>}
     </div>
   );
@@ -76,7 +76,7 @@ export function Modal({ title, subtitle, onClose, children, maxWidth = 'max-w-lg
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[2px]"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className={`animate-fade-up flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl`}>
+      <div className={`animate-fade-up flex max-h-[92vh] w-full ${maxWidth} flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg`}>
         <div className="flex items-start justify-between border-b border-slate-100 px-5 py-4">
           <div>
             <h2 className="text-base font-bold text-[#0F172A]">{title}</h2>
@@ -99,9 +99,9 @@ export function Modal({ title, subtitle, onClose, children, maxWidth = 'max-w-lg
 
 export function EmptyState({ icon: Icon = Info, title, description, action }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white/60 px-6 py-12 text-center">
-      <div className="grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-400">
-        <Icon className="h-6 w-6" />
+      <div className="flex flex-col items-center justify-center border-y border-slate-200 bg-white px-6 py-8 text-center">
+      <div className="grid h-9 w-9 place-items-center rounded-md bg-slate-100 text-slate-500">
+        <Icon className="h-4 w-4" />
       </div>
       <h3 className="mt-3 text-sm font-semibold text-slate-800">{title}</h3>
       {description && <p className="mt-1 max-w-sm text-xs text-slate-500">{description}</p>}
@@ -292,7 +292,7 @@ export function DataTable({
   );
 }
 
-export function VerificationResultCard({ result, lang = 'en', onReportConcern }) {
+export function VerificationResultCard({ result, lang = 'en', onReportConcern, onSaveMedicine }) {
   if (!result) return null;
   const isGood = result.status === 'MANUFACTURER RECORD VERIFIED';
   const isBad = result.status === 'SUSPICIOUS PACKAGE' || result.status === 'EXPIRED' || result.alert_status === 'MATCH';
@@ -320,20 +320,15 @@ export function VerificationResultCard({ result, lang = 'en', onReportConcern })
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Verification Status</span>
             {result.offline_mode && <StatusPill tone="warn">OFFLINE CACHE</StatusPill>}
-            {typeof result.latency_ms === 'number' && (
-              <span className="text-[11px] font-medium text-slate-500">{result.latency_ms} ms</span>
-            )}
           </div>
           <h3 className="mt-1 text-lg font-bold text-[#0F172A]">{result.status}</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             <StatusPill>{result.status}</StatusPill>
             {result.alert_status && (
               <StatusPill tone={result.alert_status === 'MATCH' ? 'danger' : result.alert_status === 'NEAR MATCH' ? 'warn' : 'info'}>
-                Alert: {result.alert_status}
+                {result.alert_status === 'MATCH' ? 'Matched an alert' : result.alert_status === 'NEAR MATCH' ? 'Possible alert match' : result.alert_status === 'NOT LISTED' ? 'Not found in available alert data' : 'Alert data could not be checked'}
               </StatusPill>
             )}
-            {result.signature_valid === true && <StatusPill tone="safe">Ed25519 Signature Valid</StatusPill>}
-            {result.signature_valid === false && <StatusPill tone="danger">Signature Invalid</StatusPill>}
             {result.expiry_status === 'expired' && <StatusPill tone="danger">Expired</StatusPill>}
           </div>
         </div>
@@ -347,9 +342,13 @@ export function VerificationResultCard({ result, lang = 'en', onReportConcern })
         </button>
       </div>
 
+      <p className="mt-3 rounded-lg border border-slate-200 bg-white/75 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
+        This check only compares available records and alerts. It cannot prove a medicine is safe or replace regulatory oversight.
+      </p>
+
       {/* Product / Batch Summary */}
       {result.product && (
-        <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-3 border-y border-slate-200 py-3.5 sm:grid-cols-5">
           <div>
             <div className="text-[10px] font-semibold uppercase text-slate-400">Batch Number</div>
             <div className="mt-0.5 font-mono text-xs font-bold text-slate-900">{result.product.batch_number || '—'}</div>
@@ -359,14 +358,29 @@ export function VerificationResultCard({ result, lang = 'en', onReportConcern })
             <div className="mt-0.5 text-xs font-semibold text-slate-800">{result.product.product_name || '—'}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase text-slate-400">Expiry Date</div>
-            <div className="mt-0.5 text-xs font-semibold text-slate-800">{result.product.expiry_date || '—'}</div>
+            <div className="text-[10px] font-semibold uppercase text-slate-400">Manufacturer</div>
+            <div className="mt-0.5 text-xs font-medium text-slate-800">{mfr?.manufacturer || '—'}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase text-slate-400">Package Serial</div>
-            <div className="mt-0.5 truncate font-mono text-xs font-medium text-slate-700">{result.product.serial_number || 'Not supplied'}</div>
+            <div className="text-[10px] font-semibold uppercase text-slate-400">Manufactured</div>
+            <div className="mt-0.5 text-xs font-medium text-slate-800">{mfr?.manufacture_date || result.product.manufacture_date || '—'}</div>
+          </div>
+          <div>
+            <div className="text-[10px] font-semibold uppercase text-slate-400">Expiry Date</div>
+            <div className="mt-0.5 text-xs font-medium text-slate-800">{result.product.expiry_date || mfr?.expiry_date || '—'}</div>
           </div>
         </div>
+      )}
+
+      {(typeof result.latency_ms === 'number' || result.signature_valid != null || result.product?.serial_number) && (
+        <details className="mt-3 text-xs text-slate-500">
+          <summary className="cursor-pointer font-medium">Technical verification details</summary>
+          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 border-l-2 border-slate-200 pl-3">
+            {result.signature_valid != null && <span>Package signature: {result.signature_valid ? 'valid' : 'invalid'}</span>}
+            {result.product?.serial_number && <span>Package serial: <code className="font-mono">{result.product.serial_number}</code></span>}
+            {typeof result.latency_ms === 'number' && <span>Check time: {result.latency_ms} ms</span>}
+          </div>
+        </details>
       )}
 
       {/* Separate Findings */}
@@ -417,7 +431,6 @@ export function VerificationResultCard({ result, lang = 'en', onReportConcern })
         <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between gap-2">
             <h4 className="text-xs font-bold text-[#0F172A]">Supplied Manufacturer Record Information</h4>
-            {mfr.is_demo && <StatusPill tone="info">DEMO RECORD</StatusPill>}
           </div>
           <div className="mt-2 grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
             <div><span className="text-slate-400">Product:</span> {mfr.name} ({mfr.strength})</div>
@@ -439,15 +452,26 @@ export function VerificationResultCard({ result, lang = 'en', onReportConcern })
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-3 text-[11px] text-slate-500">
         <span>{result.message || 'QR verification alone does not prove physical medicine authenticity or safety.'}</span>
-        {onReportConcern && (
-          <button
-            type="button"
-            onClick={() => onReportConcern(result.product)}
-            className="font-semibold text-[#087F78] hover:underline"
-          >
-            Report a concern →
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {onSaveMedicine && result.product?.product_name && (
+            <button
+              type="button"
+              onClick={() => onSaveMedicine(result)}
+              className="font-semibold text-[#087F78] hover:underline"
+            >
+              + Save to My Medicines
+            </button>
+          )}
+          {onReportConcern && (
+            <button
+              type="button"
+              onClick={() => onReportConcern(result.product)}
+              className="font-semibold text-[#DC2626] hover:underline"
+            >
+              Report a concern →
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
