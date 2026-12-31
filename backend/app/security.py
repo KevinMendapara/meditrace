@@ -28,6 +28,7 @@ from app.config import (
     JWT_SECRET,
     SIGNING_KEY_ID,
     SIGNING_KEY_PATH,
+    SIGNING_KEY_PEM_B64,
 )
 from app.database import get_db
 from app.models import AuditLog, User
@@ -130,6 +131,16 @@ def _b64url_decode(data: str) -> bytes:
 
 
 def _load_or_create_signing_key() -> Ed25519PrivateKey:
+    if SIGNING_KEY_PEM_B64:
+        try:
+            raw = base64.b64decode(SIGNING_KEY_PEM_B64, validate=True)
+            key = serialization.load_pem_private_key(raw, password=None)
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError("MEDTRACE_SIGNING_KEY_PEM_B64 must be base64-encoded unencrypted PEM") from exc
+        if not isinstance(key, Ed25519PrivateKey):
+            raise RuntimeError("MEDTRACE_SIGNING_KEY_PEM_B64 must contain an Ed25519 private key")
+        return key
+
     SIGNING_KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
     if SIGNING_KEY_PATH.exists():
         raw = SIGNING_KEY_PATH.read_bytes()

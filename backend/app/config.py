@@ -33,6 +33,7 @@ ROLE_ACCESS_CODES = {
 
 # Server-side Ed25519 private key path (NEVER exposed to frontend)
 SIGNING_KEY_PATH = Path(os.getenv("MEDTRACE_SIGNING_KEY_PATH", str(BASE_DIR / ".keys" / "ed25519_private.pem")))
+SIGNING_KEY_PEM_B64 = os.getenv("MEDTRACE_SIGNING_KEY_PEM_B64", "").strip()
 SIGNING_KEY_ID = os.getenv("MEDTRACE_SIGNING_KEY_ID", "mt-ed25519-k1")
 
 # Upload directory & limits

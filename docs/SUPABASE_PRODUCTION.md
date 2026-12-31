@@ -14,6 +14,11 @@ MediTrace keeps application accounts and business records in PostgreSQL. It uses
    - `SUPABASE_STORAGE_BUCKET=meditrace-private`.
    - `MEDTRACE_REQUIRE_REMOTE_STORAGE=true` so deployment fails on missing storage credentials instead of writing files to an ephemeral local disk.
    - `MEDTRACE_SEED_DEMO_DATA=false` and a strong `MEDTRACE_JWT_SECRET`.
+   - `MEDTRACE_SIGNING_KEY_PEM_B64` for an ephemeral host such as Render Free. This is the base64-encoded, unencrypted Ed25519 PEM private key. It takes precedence over `MEDTRACE_SIGNING_KEY_PATH` and must stay the same across deploys. If the database already has package signatures, encode and use the existing key file so those signatures continue to verify. From the repository root, encode it with:
+     ```powershell
+     python -c "import base64, pathlib; print(base64.b64encode(pathlib.Path(r'backend/.keys/ed25519_private.pem').read_bytes()).decode())"
+     ```
+     Paste the output into the backend host's secret environment variable field only. Never put it in Vercel's `VITE_` variables or commit it to Git.
    - `MEDTRACE_CORS_ORIGINS`: exact deployed frontend origin(s).
 4. Deploy the FastAPI backend and frontend separately, then set frontend `VITE_API_URL` to the backend URL. Start the backend once against the empty project; SQLAlchemy creates the application tables. Confirm sign-in, upload, and authenticated download before moving real records.
 5. Before accepting customer reports, create the first platform reviewer once from a trusted machine with the production `DATABASE_URL` configured: `python .\scripts\bootstrap_admin.py`. This interactively prompts for the account and password. The startup process creates the role catalog but does not seed demo accounts in production.
