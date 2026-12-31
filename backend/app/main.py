@@ -392,20 +392,29 @@ def login(body: LoginRequest, db: Session = Depends(get_db)):
     _require_workspace_code(role_code, body.access_code)
 
     user = db.execute(select(User).where(func.lower(User.email) == body.email.strip().lower())).scalar_one_or_none()
+    custom_email = None
     if not user:
         # Prototype mode: allow any email & password by resolving the seeded user for the selected role
         role_obj = db.execute(select(Role).where(Role.code == role_code)).scalar_one_or_none()
         if not role_obj:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid role")
         user = db.execute(select(User).where(User.role_id == role_obj.id)).scalars().first()
+        custom_email = body.email.strip().lower()
     if not user or user.status != "active":
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User account inactive or not found")
 
     user.last_login_at = datetime.now(timezone.utc)
-    write_audit_log(db, action="USER_LOGIN", resource_type="user", resource_id=user.id, actor=user, details={"role": user.role.code})
+    write_audit_log(db, action="USER_LOGIN", resource_type="user", resource_id=user.id, actor=user, details={"role": user.role.code, "login_email": custom_email or user.email})
     db.commit()
 
-    return {"access_token": create_access_token(user), "token_type": "bearer", "user": _user_summary(user)}
+    summary = _user_summary(user)
+    if custom_email:
+        summary["email"] = custom_email
+        local_part = custom_email.split("@")[0].replace(".", " ").replace("_", " ").strip()
+        summary["full_name"] = local_part.title() if local_part else summary["full_name"]
+        summary["is_demo"] = False
+
+    return {"access_token": create_access_token(user), "token_type": "bearer", "user": summary}
 
 
 @app.post("/api/auth/register", status_code=201)
