@@ -1,42 +1,141 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Plus, Radio, Truck } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { AlertTriangle, Plus, Radio, Truck } from '../components/meditrace-icons';
 import { api } from '../lib/api';
 import { DataTable, Modal, StatCard, StatusPill } from '../components/ui';
 
-export function WholesalerOverview({ dash, onNavigate }) {
+export function WholesalerOverview({ dash, shipments = [], onNavigate }) {
   const icons = [Truck, AlertTriangle, Radio];
+  const exceptions = shipments.filter((s) => s.discrepancy_flagged || s.seal_status === 'broken');
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#087F78]">Wholesaler Workspace</div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A]">{dash?.headline || 'Warehouse Hub'}</h1>
-          <p className="mt-1 text-xs text-slate-500">{dash?.subhead}</p>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">{dash?.headline || 'Warehouse Dashboard'}</h1>
+          <p className="mt-0.5 text-xs text-slate-500">Shipments, carton tracking, seal status, and quantity discrepancy alerts.</p>
         </div>
-        <button onClick={() => onNavigate('rfid')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#087F78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#066660]">
-          <Radio className="h-4 w-4" /> Simulated RFID Console
-        </button>
+        <div className="flex gap-2">
+          <button onClick={() => onNavigate('shipments')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#087F78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#066660]">
+            <Truck className="h-4 w-4" /> Shipments &amp; Handovers
+          </button>
+          <button onClick={() => onNavigate('rfid')} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+            <Radio className="h-4 w-4 text-[#087F78]" /> RFID Console
+          </button>
+        </div>
       </div>
-      <div className="flex items-center gap-2.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs text-blue-900">
-        <Radio className="h-4 w-4 shrink-0 text-[#2563EB]" />
-        <span><b>Prototype transparency:</b> All RFID tag registrations and gate reads are <b>SIMULATED</b> events and clearly marked. No physical RFID hardware is connected.</span>
-      </div>
+
       <div className="grid gap-4 sm:grid-cols-3">
         {(dash?.stats || []).map((s, i) => <StatCard key={s.label} label={s.label} value={s.value} delta={s.delta} tone={s.tone} icon={icons[i]} />)}
       </div>
-      <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card">
-        <h3 className="text-sm font-bold text-[#0F172A]">Recent Shipments</h3>
-        <div className="mt-2 divide-y divide-slate-100">
-          {(dash?.activity || []).map((a, i) => (
-            <div key={i} className="flex items-center justify-between gap-3 py-3">
-              <div>
-                <div className="text-xs font-semibold text-slate-900">{a.title}</div>
-                <div className="text-[11px] text-slate-500">{a.detail}</div>
+
+      {exceptions.length > 0 && (
+        <div className="rounded-xl border border-red-200 bg-red-50/60 p-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#DC2626]">
+            <AlertTriangle className="h-4 w-4" />
+            Quantity Discrepancy &amp; Tamper Seal Alerts ({exceptions.length})
+          </div>
+          <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+            {exceptions.map((s) => (
+              <div key={s.id} className="flex items-center justify-between rounded-lg border border-red-200 bg-white px-3 py-2 text-xs">
+                <div>
+                  <div className="font-mono font-bold text-slate-900">{s.shipment_code}</div>
+                  <div className="text-[11px] text-slate-500">Observed {s.quantity_received ?? '—'} / Expected {s.quantity_expected} · Seal: {s.seal_status}</div>
+                </div>
+                <StatusPill tone="danger">{s.seal_status === 'broken' ? 'Seal Broken' : 'Qty Mismatch'}</StatusPill>
               </div>
-              <StatusPill tone={a.tone === 'danger' ? 'danger' : 'info'}>{a.time}</StatusPill>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      )}
+
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card lg:col-span-7">
+          <h3 className="text-sm font-bold text-[#0F172A]">Shipment Analytics</h3>
+          <div className="mt-3 h-52">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={dash?.chart || []}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
+                <XAxis dataKey="month" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={{ borderRadius: 10, fontSize: 12 }} />
+                <Bar dataKey="checks" name="Shipments" fill="#087F78" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card lg:col-span-5">
+          <h3 className="text-sm font-bold text-[#0F172A]">Recent Handover Records</h3>
+          <div className="mt-2 divide-y divide-slate-100">
+            {(dash?.activity || []).map((a, i) => (
+              <div key={i} className="flex items-center justify-between gap-3 py-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-slate-900">{a.title}</div>
+                  <div className="text-[11px] text-slate-500">{a.detail}</div>
+                </div>
+                <StatusPill tone={a.tone === 'danger' ? 'danger' : 'info'}>{a.time}</StatusPill>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function WholesalerStockPage({ batches = [] }) {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">Warehouse Stock Quantity</h1>
+        <p className="mt-0.5 text-xs text-slate-500">Track available batch quantities, expiry dates, and manufacturing status.</p>
+      </div>
+      <DataTable
+        data={batches}
+        exportName="warehouse_stock.csv"
+        searchPlaceholder="Search medicine or batch…"
+        columns={[
+          { key: 'medicine_name', label: 'Medicine', render: (r) => <div><b className="text-slate-900">{r.medicine_name}</b><div className="text-[11px] text-slate-500">{r.strength} · {r.manufacturer}</div></div> },
+          { key: 'batch_number', label: 'Batch', render: (r) => <span className="font-mono font-semibold">{r.batch_number}</span> },
+          { key: 'quantity_manufactured', label: 'Stock Qty', render: (r) => <span className="font-semibold">{r.quantity_manufactured} units</span> },
+          { key: 'expiry_date', label: 'Expiry Date' },
+          { key: 'status', label: 'Status', render: (r) => <StatusPill>{r.status}</StatusPill> },
+        ]}
+      />
+    </div>
+  );
+}
+
+export function WholesalerPartnersPage({ partners }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">Suppliers &amp; Retailers</h1>
+        <p className="mt-0.5 text-xs text-slate-500">Manage connected pharmaceutical manufacturers and retail pharmacies.</p>
+      </div>
+      <div className="space-y-2">
+        <h2 className="text-sm font-bold text-slate-800">Suppliers (Manufacturers)</h2>
+        <DataTable
+          data={partners?.manufacturers || []}
+          columns={[
+            { key: 'legal_name', label: 'Supplier Name', render: (r) => <b className="text-slate-900">{r.legal_name}</b> },
+            { key: 'license_no', label: 'License' },
+            { key: 'city', label: 'Location', render: (r) => `${r.city}, ${r.state}` },
+            { key: 'verification_status', label: 'Status', render: (r) => <StatusPill>{r.verification_status}</StatusPill> },
+          ]}
+        />
+      </div>
+      <div className="space-y-2">
+        <h2 className="text-sm font-bold text-slate-800">Retailers (Pharmacies)</h2>
+        <DataTable
+          data={partners?.retailers || []}
+          columns={[
+            { key: 'legal_name', label: 'Pharmacy Name', render: (r) => <b className="text-slate-900">{r.legal_name}</b> },
+            { key: 'license_no', label: 'License' },
+            { key: 'city', label: 'Location', render: (r) => `${r.city}, ${r.state}` },
+            { key: 'contact_phone', label: 'Contact' },
+          ]}
+        />
       </div>
     </div>
   );

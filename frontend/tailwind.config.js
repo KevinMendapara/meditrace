@@ -5,22 +5,22 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#EEF9F8',
-          100: '#D4F0EC',
-          200: '#A9E1DA',
-          500: '#0C9B92',
-          600: '#087F78',
-          700: '#066660',
-          800: '#10383A',
-          900: '#102D32',
+          50: '#F0F9F8',
+          100: '#CCFBF1',
+          200: '#99F6E4',
+          500: '#14B8A6',
+          600: '#0F766E',
+          700: '#115E59',
+          800: '#134E4A',
+          900: '#1D2939',
         },
       },
       fontFamily: {
         sans: ['Inter', 'Roboto', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03)',
-        soft: '0 8px 28px rgba(15, 23, 42, 0.08)',
+        card: '0 1px 2px rgba(16, 24, 40, 0.04)',
+        soft: '0 8px 20px rgba(16, 24, 40, 0.08)',
       },
     },
   },

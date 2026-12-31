@@ -1,56 +1,112 @@
 import React, { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { AlertTriangle, Boxes, Clock3, FileCheck2, Plus, ShieldAlert, ShoppingCart } from 'lucide-react';
+import { AlertTriangle, Boxes, Clock3, FileCheck2, Plus, ShieldAlert, ShoppingCart } from '../components/meditrace-icons';
 import { api } from '../lib/api';
 import { DataTable, Modal, StatCard, StatusPill } from '../components/ui';
 
-export function RetailerOverview({ dash, onNavigate }) {
-  const stats = dash?.stats || [];
-  const icons = [Boxes, Clock3, ShoppingCart];
+const cleanName = (s) => String(s || '').replace(/\s*\[DEMO\]/gi, '').replace(/\s*\(Demo\)/gi, '').trim();
+
+export function RetailerOverview({ dash, inventory = [], onNavigate }) {
+  const patientReports = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('meditrace_consumer_reports') || '[]');
+    } catch {
+      return [];
+    }
+  })();
+  const expiryAlerts = inventory.filter((i) => i.is_expired || i.is_expiring_soon);
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#087F78]">Retailer Workspace</div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A]">{dash?.headline || 'Pharmacy Inventory'}</h1>
-          <p className="mt-1 text-xs text-slate-500">{dash?.subhead}</p>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">{dash?.headline || 'CarePoint Pharmacy'}</h1>
+          <p className="mt-0.5 text-xs text-slate-500">Monitor stock quality, expiry dates, and shared patient reports.</p>
         </div>
-        <button onClick={() => onNavigate('inventory')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#087F78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#066660]">
-          <Boxes className="h-4 w-4" /> Manage Inventory
-        </button>
+        <div className="flex gap-2">
+          <button onClick={() => onNavigate('quality')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#087F78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#066660]">
+            Gov. Quality &amp; Recalls
+          </button>
+          <button onClick={() => onNavigate('verify')} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+            Batch Check
+          </button>
+        </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {stats.map((s, i) => <StatCard key={s.label} label={s.label} value={s.value} delta={s.delta} tone={s.tone} icon={icons[i]} />)}
-      </div>
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card lg:col-span-7">
-          <h3 className="text-sm font-bold text-[#0F172A]">Monthly Alert &amp; Check Volume</h3>
-          <div className="mt-3 h-56">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dash?.chart || []}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="month" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ borderRadius: 10, fontSize: 12 }} />
-                <Bar dataKey="alerts" name="CDSCO Alerts" fill="#087F78" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+
+      {/* 4) Expiry Notification of Medicine in Stock */}
+      {expiryAlerts.length > 0 && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 shadow-card">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
+            <AlertTriangle className="h-4 w-4 text-[#D97706]" />
+            Expiry Notifications ({expiryAlerts.length} batch{expiryAlerts.length > 1 ? 'es' : ''} in your stock)
           </div>
-        </div>
-        <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card lg:col-span-5">
-          <h3 className="text-sm font-bold text-[#0F172A]">Stock Highlights</h3>
-          <div className="mt-2 divide-y divide-slate-100">
-            {(dash?.activity || []).map((a, i) => (
-              <div key={i} className="flex items-start justify-between gap-2 py-2.5">
+          <div className="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {expiryAlerts.slice(0, 6).map((item) => (
+              <div key={item.id} className="flex items-center justify-between rounded-lg border border-amber-200/80 bg-white px-3 py-2 text-xs">
                 <div>
-                  <div className="text-xs font-semibold text-slate-900">{a.title}</div>
-                  <div className="text-[11px] text-slate-500">{a.detail}</div>
+                  <div className="font-semibold text-slate-900">{item.medicine_name}</div>
+                  <div className="font-mono text-[10px] text-slate-500">{item.batch_number} · {item.quantity_on_hand} packs</div>
                 </div>
-                <StatusPill tone={a.tone === 'danger' ? 'danger' : a.tone === 'warning' ? 'warn' : 'safe'}>{a.time}</StatusPill>
+                <StatusPill tone={item.is_expired ? 'danger' : 'warn'}>
+                  {item.is_expired ? 'Expired' : `Exp ${item.expiry_date}`}
+                </StatusPill>
               </div>
             ))}
           </div>
         </div>
+      )}
+
+      {/* 1) & 3) Medicine Quality & Quantity Tracker with CSV Export */}
+      <div className="space-y-2">
+        <h3 className="text-sm font-bold text-[#0F172A]">Medicine Quality &amp; Quantity in Stock</h3>
+        <DataTable
+          data={inventory}
+          exportName="retailer_stock_quality_report.csv"
+          searchPlaceholder="Search medicine or batch…"
+          columns={[
+            { key: 'medicine_name', label: 'Medicine', render: (r) => <div><b className="text-slate-900">{cleanName(r.medicine_name)}</b><div className="text-[11px] text-slate-500">{r.strength} · {cleanName(r.manufacturer)}</div></div> },
+            { key: 'batch_number', label: 'Batch', render: (r) => <span className="font-mono font-semibold">{r.batch_number}</span> },
+            { key: 'quantity_on_hand', label: 'Quantity', render: (r) => <span className="font-semibold">{r.quantity_on_hand} packs</span> },
+            { key: 'expiry_date', label: 'Expiry Date', render: (r) => <span className={r.is_expired ? 'font-bold text-[#DC2626]' : r.is_expiring_soon ? 'font-semibold text-[#D97706]' : ''}>{r.expiry_date}</span> },
+            { key: 'quality', label: 'Quality Status', render: (r) => <StatusPill>{r.is_expired ? 'EXPIRED' : r.batch_status === 'recalled' ? 'RECALLED' : 'PASS'}</StatusPill> },
+          ]}
+        />
+      </div>
+
+      {/* Patient Medical Reports shared by Consumer */}
+      <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card">
+        <div className="mb-3 flex items-center justify-between">
+          <div>
+            <h3 className="text-sm font-bold text-[#0F172A]">Patient Medical Reports (Shared by Consumer)</h3>
+            <p className="text-xs text-slate-500">Review patient condition before dispensing prescription medicines.</p>
+          </div>
+          <StatusPill tone="info">{patientReports.length} report(s)</StatusPill>
+        </div>
+        {patientReports.length ? (
+          <div className="divide-y divide-slate-100">
+            {patientReports.map((r) => (
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
+                <div>
+                  <div className="font-semibold text-slate-900">{r.title}</div>
+                  <div className="text-[11px] text-slate-500">{r.lab} · {r.date} {r.fileName ? `· ${r.fileName}` : ''}</div>
+                </div>
+                {r.pdfDataUrl ? (
+                  <a
+                    href={r.pdfDataUrl}
+                    download={r.fileName || `${r.title}.pdf`}
+                    className="rounded-md border border-[#087F78] bg-[#EEF9F8] px-3 py-1 text-[11px] font-semibold text-[#087F78] hover:bg-[#D4F0EC]"
+                  >
+                    View / Download PDF
+                  </a>
+                ) : (
+                  <StatusPill tone="safe">{r.status}</StatusPill>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="py-4 text-xs text-slate-400">No patient reports uploaded yet.</p>
+        )}
       </div>
     </div>
   );
@@ -255,11 +311,13 @@ export function RetailerTransactionsPage({ transactions }) {
 }
 
 export function QualityAndRecallsPage({ alerts, recalls, reports, quarantineLogs }) {
+  const [selectedAlert, setSelectedAlert] = useState(null);
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">Quality Reports, Recalls &amp; CDSCO Alerts</h1>
-        <p className="mt-1 text-xs text-slate-500">Review active recalls, CoA SHA-256 integrity records, and published CDSCO quality alerts.</p>
+        <h1 className="text-xl font-bold tracking-tight text-[#0F172A]">Government Quality Reports &amp; Recalls</h1>
+        <p className="mt-1 text-xs text-slate-500">Click any medicine name in the CDSCO alerts table to view the full government report details.</p>
       </div>
       <div className="space-y-2">
         <h2 className="flex items-center gap-2 text-sm font-bold text-[#DC2626]"><ShieldAlert className="h-4 w-4" /> Active Manufacturer Recalls</h2>
@@ -292,7 +350,19 @@ export function QualityAndRecallsPage({ alerts, recalls, reports, quarantineLogs
           data={alerts}
           exportName="cdsco_published_alerts.csv"
           columns={[
-            { key: 'product_name', label: 'Drug Name', render: (r) => <span className="font-medium text-slate-900">{r.product_name}</span> },
+            {
+              key: 'product_name',
+              label: 'Drug Name (Click for Report)',
+              render: (r) => (
+                <button
+                  type="button"
+                  onClick={() => setSelectedAlert(r)}
+                  className="text-left font-semibold text-[#087F78] hover:underline"
+                >
+                  {r.product_name}
+                </button>
+              ),
+            },
             { key: 'batch_number', label: 'Batch', render: (r) => <span className="font-mono font-bold">{r.batch_number}</span> },
             { key: 'alert_type', label: 'Type', render: (r) => <StatusPill tone={r.alert_type === 'SPURIOUS' ? 'danger' : 'warn'}>{r.alert_type}</StatusPill> },
             { key: 'reporting_label', label: 'Month' },
@@ -300,6 +370,40 @@ export function QualityAndRecallsPage({ alerts, recalls, reports, quarantineLogs
           ]}
         />
       </div>
+
+      {selectedAlert && (
+        <Modal
+          title={selectedAlert.product_name}
+          subtitle={`Government Quality Report · ${selectedAlert.alert_type} (${selectedAlert.reporting_label || selectedAlert.reporting_month})`}
+          onClose={() => setSelectedAlert(null)}
+        >
+          <div className="space-y-3 text-xs text-slate-700">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div><div className="text-[10px] font-bold uppercase text-slate-400">Batch Number</div><div className="mt-0.5 font-mono font-bold text-slate-900">{selectedAlert.batch_number}</div></div>
+              <div><div className="text-[10px] font-bold uppercase text-slate-400">Classification</div><div className="mt-0.5"><StatusPill tone={selectedAlert.alert_type === 'SPURIOUS' ? 'danger' : 'warn'}>{selectedAlert.alert_type}</StatusPill></div></div>
+              <div><div className="text-[10px] font-bold uppercase text-slate-400">Manufacture Date</div><div className="mt-0.5 font-semibold text-slate-900">{selectedAlert.manufacture_date_raw || '—'}</div></div>
+              <div><div className="text-[10px] font-bold uppercase text-slate-400">Expiry Date</div><div className="mt-0.5 font-semibold text-slate-900">{selectedAlert.expiry_date_raw || selectedAlert.expiry_date || '—'}</div></div>
+            </div>
+            <div><span className="font-semibold text-slate-500">Manufacturer:</span> {selectedAlert.manufacturer || 'Under Investigation'}</div>
+            <div><span className="font-semibold text-slate-500">Reported By / Lab:</span> {selectedAlert.reported_by || 'CDSCO'}</div>
+            <div className="rounded-lg border border-red-200 bg-red-50/60 p-3">
+              <div className="text-[10px] font-bold uppercase text-[#DC2626]">Reason for Failure</div>
+              <p className="mt-1 text-slate-800">{selectedAlert.reason_for_failure || 'See official CDSCO PDF.'}</p>
+            </div>
+            {selectedAlert.remarks && (
+              <div><span className="font-semibold text-slate-500">Remarks:</span> {selectedAlert.remarks}</div>
+            )}
+            <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+              <span>Source: <code>{selectedAlert.source_file}</code> (Page {selectedAlert.source_page ?? '—'})</span>
+              {selectedAlert.source_url && (
+                <a href={selectedAlert.source_url} target="_blank" rel="noreferrer" className="font-semibold text-[#087F78] hover:underline">
+                  Open Official PDF →
+                </a>
+              )}
+            </div>
+          </div>
+        </Modal>
+      )}
       {quarantineLogs && (
         <div className="space-y-2">
           <h2 className="text-sm font-bold text-slate-900">Quarantine Audit Log</h2>

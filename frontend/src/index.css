@@ -2,57 +2,140 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Vitalis-inspired theme: precise clinical navy, slate and white */
+:root {
+  --hm-bg: #F5F7FA;
+  --hm-surface: #FFFFFF;
+  --hm-ink: #142033;
+  --hm-muted: #66758A;
+  --hm-accent: #2456A6;
+  --hm-border: #DCE3EC;
+  --hm-accent-soft: #EAF0FA;
+  --hm-slate: #34445B;
+}
+
 @layer base {
   body {
-    font-family: 'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F5F7FA;
-    color: #0F172A;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--hm-bg);
+    color: var(--hm-ink);
     margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  * {
-    box-sizing: border-box;
+  html,
+  body { overflow-x: clip; }
+  * { box-sizing: border-box; }
+
+  :focus-visible {
+    outline: 2px solid #2456A6;
+    outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  input, textarea, select {
+    background-color: #FFFFFF;
+    color: #34445B;
+    border-radius: 7px;
+  }
+
+  button { font-family: inherit; }
+  h1, h2, h3, h4 { letter-spacing: -0.025em; }
+}
+
+/* Clear, compact defaults for operational dashboards and tables. */
+main { color: #34445B; }
+
+main [class*="rounded-xl"][class*="bg-white"],
+main [class*="rounded-2xl"][class*="bg-white"] {
+  border-color: #DCE3EC;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(20, 32, 51, 0.04);
+}
+
+main [class*="border-slate-200"],
+main [class*="border-slate-100"] { border-color: #DCE3EC; }
+
+main h1 {
+  color: #142033;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+main h2, main h3 { color: #142033; font-weight: 600; }
+main p { line-height: 1.5; }
+main [class~="text-xs"] { font-size: 13px; }
+main [class~="text-[11px]"] { font-size: 12px; }
+main [class~="text-[10px]"] { font-size: 11px; }
+main [class~="text-[9px]"] { font-size: 10px; }
+
+main [class*="shadow-card"], main [class*="shadow-soft"] {
+  box-shadow: 0 1px 2px rgba(20, 32, 51, 0.04);
+}
+
+main input:focus,
+main textarea:focus,
+main select:focus {
+  outline: none;
+  border-color: #2456A6;
+  box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.13);
+}
+
+main button[class*="bg-[#087F78]"] {
+  background-color: #2456A6;
+  border-color: #2456A6;
+}
+main button[class*="bg-[#087F78]"]:hover {
+  background-color: #1D4588;
+}
+main [class*="text-[#087F78]"] { color: #2456A6; }
+main [class*="bg-[#EEF9F8]"] { background-color: #EAF0FA; }
+main [class*="text-[#0F172A]"] { color: #142033; }
+
+main table { min-width: 680px; }
+main th {
+  background: #F2F5F9;
+  color: #5D6B7F;
+  font-weight: 600;
+}
+main td { border-color: #E4E9F0; }
+main tr:hover { background-color: #F7F9FC; }
+
+main button, main a, main input, main select, main textarea {
+  transition-duration: 160ms;
+}
+main button:not([class*="rounded-full"]) { border-radius: 7px; }
+
+main :focus-visible, header :focus-visible, aside :focus-visible {
+  outline: 2px solid #2456A6;
+  outline-offset: 2px;
 }
 
 /* Smooth scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C5CFDC; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #98A6B8; }
 
-/* Reusable subtle animations */
 @keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: none; }
+  to { opacity: 1; transform: none; }
 }
-.animate-fade-up {
-  animation: fadeSlideUp 0.22s ease-out both;
-}
+.animate-fade-up { animation: fadeSlideUp 0.16s ease-out both; }
 
 /* Mobile bottom nav safe area */
-.pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
 
 @media print {
-  .no-print {
-    display: none !important;
-  }
+  .no-print { display: none !important; }
 }

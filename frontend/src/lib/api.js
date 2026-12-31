@@ -1,4 +1,5 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const isLocalhost = typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_BASE = (import.meta.env.VITE_API_URL || (isLocalhost ? 'http://localhost:8000' : '')).replace(/\/$/, '');
 
 export function getToken() {
   return localStorage.getItem('meditrace_token');
@@ -44,8 +45,8 @@ async function request(path, options = {}) {
 export const api = {
   baseUrl: API_BASE,
   health: () => request('/api/health'),
-  login: (email, password, role) =>
-    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password, role }) }),
+  login: (email, password, role, access_code) =>
+    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password, role, access_code }) }),
   register: (payload) =>
     request('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   me: () => request('/api/me'),
@@ -117,6 +118,8 @@ export const api = {
     request('/api/manufacturer/quality-reports', { method: 'POST', body: formData }),
   createRecall: (body) =>
     request('/api/manufacturer/recalls', { method: 'POST', body: JSON.stringify(body) }),
+  reviewRecall: (id, approved, review_note = '') =>
+    request(`/api/admin/recalls/${id}/review`, { method: 'POST', body: JSON.stringify({ approved, review_note }) }),
 
   // Complaints
   complaints: () => request('/api/complaints'),
@@ -145,5 +148,8 @@ export const api = {
     request('/api/admin/cdsco/upload-pdf', { method: 'POST', body: formData }),
   adminAuditLogs: () => request('/api/admin/audit-logs'),
   adminAuditVerify: () => request('/api/admin/audit-verify'),
+  adminFabricStatus: () => request('/api/admin/fabric/status'),
+  adminFabricAnchor: (id) => request(`/api/admin/fabric/anchor/${id}`, { method: 'POST' }),
+  adminFabricVerify: (id) => request(`/api/admin/fabric/verify/${id}`),
   adminSuspicious: () => request('/api/admin/suspicious-activity'),
 };

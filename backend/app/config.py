@@ -24,6 +24,13 @@ JWT_SECRET = os.getenv("MEDTRACE_JWT_SECRET", "dev-only-jwt-secret-change-in-pro
 JWT_ALGORITHM = os.getenv("MEDTRACE_JWT_ALGORITHM", "HS256")
 JWT_EXPIRE_MINUTES = int(os.getenv("MEDTRACE_JWT_EXPIRE_MINUTES", str(12 * 60)))
 
+# Partner codes are private local configuration; deployment must supply all three.
+ROLE_ACCESS_CODES = {
+    "retailer": os.getenv("MEDTRACE_RETAILER_ACCESS_CODE"),
+    "wholesaler": os.getenv("MEDTRACE_WHOLESALER_ACCESS_CODE"),
+    "manufacturer": os.getenv("MEDTRACE_MANUFACTURER_ACCESS_CODE"),
+}
+
 # Server-side Ed25519 private key path (NEVER exposed to frontend)
 SIGNING_KEY_PATH = Path(os.getenv("MEDTRACE_SIGNING_KEY_PATH", str(BASE_DIR / ".keys" / "ed25519_private.pem")))
 SIGNING_KEY_ID = os.getenv("MEDTRACE_SIGNING_KEY_ID", "mt-ed25519-k1")
@@ -31,6 +38,20 @@ SIGNING_KEY_ID = os.getenv("MEDTRACE_SIGNING_KEY_ID", "mt-ed25519-k1")
 # Upload directory & limits
 UPLOAD_DIR = Path(os.getenv("MEDTRACE_UPLOAD_DIR", str(BASE_DIR / "uploads")))
 MAX_UPLOAD_BYTES = int(os.getenv("MEDTRACE_MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))  # 10 MB
+
+# Supabase Storage is accessed only by the backend with a private service role key.
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+SUPABASE_STORAGE_BUCKET = os.getenv("SUPABASE_STORAGE_BUCKET", "meditrace-private")
+USE_SUPABASE_STORAGE = bool(SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY)
+if os.getenv("MEDTRACE_REQUIRE_REMOTE_STORAGE", "false").lower() == "true" and not USE_SUPABASE_STORAGE:
+    raise RuntimeError("Remote upload storage is required but Supabase Storage credentials are missing")
+SEED_DEMO_DATA = os.getenv("MEDTRACE_SEED_DEMO_DATA", str(DATABASE_URL.startswith("sqlite"))).lower() == "true"
+
+# Optional private Fabric Gateway bridge. Blockchain transactions contain audit
+# identifiers and hashes only; full event details remain in the application DB.
+FABRIC_BRIDGE_URL = os.getenv("MEDTRACE_FABRIC_BRIDGE_URL", "").rstrip("/")
+FABRIC_BRIDGE_TOKEN = os.getenv("MEDTRACE_FABRIC_BRIDGE_TOKEN", "")
 
 # CORS
 CORS_ORIGINS = [

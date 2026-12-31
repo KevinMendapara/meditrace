@@ -2,7 +2,7 @@
 
 Built for **INCURSION 2027 · Track FH-2 Health** (*Last-Mile Recall: Offline Batch Check for Substandard Medicines*), Team **Legion of Latveria**.
 
-> **Safety & Integrity Boundary:** QR verification alone **does not prove physical medicine authenticity or safety**. A `NOT LISTED` result means only that the batch was not found in the available alert database and **never** establishes that a medicine is safe or approved. RFID hardware reads and Hyperledger Fabric blockchain anchoring are **simulated / extensible interfaces** in this prototype.
+> **Safety & Integrity Boundary:** QR verification alone **does not prove physical medicine authenticity or safety**. A `NOT LISTED` result means only that the batch was not found in the available alert database and **never** establishes that a medicine is safe or approved. RFID hardware reads are simulated. Fabric chaincode and a Gateway bridge are included for development; the blockchain is inactive until a Fabric network is started and credentials are configured.
 
 ---
 
@@ -85,6 +85,18 @@ python scripts/evaluate_benchmark.py
 
 ---
 
+### Optional Hyperledger Fabric development network
+
+The Fabric integration anchors an audit event ID and SHA-256 hash only. It does not send patient, user, medicine, or shipment details to the ledger. The local Fabric samples test network is for development and testing, not production deployment.
+
+1. Install and start Docker Desktop, Git, Go, and Node.js 20 or newer. Clone the official `hyperledger/fabric-samples` repository alongside this project (or set `FABRIC_SAMPLES_PATH` to its location).
+2. From the project root in Git Bash or WSL, run `bash fabric/start-network.sh`. This starts the sample network, creates `mychannel`, and deploys the `meditrace` Go chaincode.
+3. Copy `fabric/gateway-bridge/.env.example` to `fabric/gateway-bridge/.env`. Generate a long random `MEDTRACE_FABRIC_BRIDGE_TOKEN`, put the same value in `backend/.env`, and check the certificate paths against the Fabric sample network generated on your machine.
+4. In `fabric/gateway-bridge`, run `npm install` and `npm start`. Set `MEDTRACE_FABRIC_BRIDGE_URL=http://127.0.0.1:8091` and the shared token in `backend/.env`, then restart the FastAPI backend.
+5. Sign in as an admin. The admin API provides `GET /api/admin/fabric/status`, `POST /api/admin/fabric/anchor/{audit_id}`, and `GET /api/admin/fabric/verify/{audit_id}`. These endpoints are also listed in Swagger at `/docs`.
+
+Until the bridge and Fabric network are running, status reports disconnected and the anchor/verify endpoints return HTTP 503. Keep the bridge bound to localhost or another private network and do not expose its token or Fabric private key.
+
 ## Printable QR Code Test Pack
 
 Open `qr-codes/index.html` in any browser to print or scan:
@@ -112,7 +124,7 @@ Open `qr-codes/index.html` in any browser to print or scan:
 | Offline PWA + IndexedDB + Local OCR | **Implemented** | Bundled `eng.traineddata.gz` + `worker.min.js` + Dexie.js |
 | Multilingual Audio Alerts (EN/HI/MR) | **Implemented** | Web Speech API (device TTS voices required offline) |
 | UHF RFID Reader Hardware | **Simulated** | Clearly labelled `SIMULATED` in UI & DB `is_simulated=true` |
-| Hyperledger Fabric Blockchain | **Extensible Interface** | Tamper-evident SHA-256 hash-chained `audit_logs` used in prototype |
+| Hyperledger Fabric Blockchain | **Development integration added** | Go chaincode stores audit IDs and hashes; Node Gateway bridge and admin-only API; requires an active Fabric network and credentials |
 
 ---
 

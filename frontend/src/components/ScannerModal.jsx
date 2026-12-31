@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
 import { createWorker } from 'tesseract.js';
-import { Camera, Loader2, ScanLine, Search, Upload, AlertTriangle } from 'lucide-react';
+import { Camera, Loader2, ScanLine, Search, Upload, AlertTriangle } from './meditrace-icons';
 import { Modal } from './ui';
 import { extractFieldsFromOcrText } from '../lib/offlineDb';
 

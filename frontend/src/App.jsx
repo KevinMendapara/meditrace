@@ -13,9 +13,11 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
+  ShoppingBag,
+  Stethoscope,
   Truck,
   Users,
-} from 'lucide-react';
+} from './components/meditrace-icons';
 import { api, setToken } from './lib/api';
 import { getLocalScans, getSyncMeta, saveLocalScan, saveSyncBundle, verifyOffline } from './lib/offlineDb';
 import { speakVerificationAlert } from './lib/i18n';
@@ -24,6 +26,8 @@ import { ScannerModal } from './components/ScannerModal';
 import { Toast } from './components/ui';
 import { LoginPage } from './pages/LoginPage';
 import {
+  ConsumerBasketPage,
+  ConsumerCarePage,
   ConsumerComplaintsPage,
   ConsumerHistoryPage,
   ConsumerOverview,
@@ -39,64 +43,56 @@ import {
 import {
   RfidSimulationPage,
   WholesalerOverview,
+  WholesalerPartnersPage,
   WholesalerShipmentsPage,
+  WholesalerStockPage,
 } from './pages/WholesalerPages';
 import {
-  ManufacturerComplaintsPage,
+  ManufacturerLabReportsPage,
   ManufacturerOverview,
   ManufacturerProductsPage,
-  ManufacturerQrPage,
 } from './pages/ManufacturerPages';
-import {
-  AdminAuditAndSyncPage,
-  AdminCdscoPage,
-  AdminOverview,
-  AdminUsersPage,
-} from './pages/AdminPages';
+import { AdminComplaintReviewPage, AdminOverview, AdminRecallReviewPage } from './pages/AdminPages';
 
 const ROLE_LABELS = {
   consumer: 'Consumer',
   retailer: 'Retailer / Pharmacy',
   wholesaler: 'Wholesaler / Hub',
   manufacturer: 'Manufacturer',
-  admin: 'Super Admin',
+  admin: 'Platform reviewer',
 };
 
 const ROLE_MENUS = {
   consumer: [
     { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
     { id: 'verify', label: 'Verify medicine', shortLabel: 'Verify', icon: ScanLine },
+    { id: 'basket', label: 'Medicine basket', shortLabel: 'Basket', icon: ShoppingBag },
+    { id: 'care', label: 'Care & reports', shortLabel: 'Care', icon: Stethoscope },
     { id: 'history', label: 'Scan history', shortLabel: 'History', icon: Clock3 },
     { id: 'complaints', label: 'Report concern', shortLabel: 'Report', icon: FileText },
     { id: 'safety', label: 'Safety guidance', shortLabel: 'Safety', icon: ShieldCheck },
   ],
   retailer: [
     { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
-    { id: 'inventory', label: 'Inventory', shortLabel: 'Stock', icon: Boxes },
-    { id: 'transactions', label: 'Purchases & sales', shortLabel: 'Sales', icon: Activity },
     { id: 'quality', label: 'Quality & recalls', shortLabel: 'Recalls', icon: ShieldAlert },
     { id: 'verify', label: 'Batch check', shortLabel: 'Verify', icon: ScanLine },
   ],
   wholesaler: [
-    { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
-    { id: 'shipments', label: 'Shipments', shortLabel: 'Ship', icon: Truck },
-    { id: 'rfid', label: 'RFID simulation', shortLabel: 'RFID', icon: Radio },
-    { id: 'quality', label: 'Recall watch', shortLabel: 'Recalls', icon: ShieldAlert },
-    { id: 'verify', label: 'Batch check', shortLabel: 'Verify', icon: ScanLine },
+    { id: 'overview', label: 'Warehouse dashboard', shortLabel: 'Home', icon: Home },
+    { id: 'shipments', label: 'Shipments & handovers', shortLabel: 'Ship', icon: Truck },
+    { id: 'rfid', label: 'RFID & simulated scans', shortLabel: 'RFID', icon: Radio },
+    { id: 'stock', label: 'Warehouse stock', shortLabel: 'Stock', icon: Boxes },
+    { id: 'partners', label: 'Suppliers & retailers', shortLabel: 'Partners', icon: Users },
   ],
   manufacturer: [
-    { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
-    { id: 'products', label: 'Products & batches', shortLabel: 'Batches', icon: Package },
-    { id: 'qr', label: 'Package QR codes', shortLabel: 'QR Codes', icon: QrCode },
-    { id: 'complaints', label: 'Complaints', shortLabel: 'Issues', icon: FileText },
-    { id: 'quality', label: 'Recalls & reports', shortLabel: 'Quality', icon: ShieldAlert },
+    { id: 'overview', label: 'Production overview', shortLabel: 'Home', icon: Home },
+    { id: 'products', label: 'Medicines & labour', shortLabel: 'Medicines', icon: Package },
+    { id: 'reports', label: 'Gov. lab reports', shortLabel: 'Reports', icon: FileCheck2 },
   ],
   admin: [
-    { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
-    { id: 'cdsco', label: 'CDSCO PDF review', shortLabel: 'CDSCO', icon: FileCheck2 },
-    { id: 'users', label: 'Users & mfrs', shortLabel: 'Users', icon: Users },
-    { id: 'audit', label: 'Audit & sync', shortLabel: 'Audit', icon: Shield },
-    { id: 'verify', label: 'Test verifier', shortLabel: 'Verify', icon: ScanLine },
+    { id: 'overview', label: 'Review workspace', shortLabel: 'Home', icon: Home },
+    { id: 'complaints', label: 'Customer reports', shortLabel: 'Reports', icon: FileText },
+    { id: 'recalls', label: 'Recall approvals', shortLabel: 'Recalls', icon: ShieldAlert },
   ],
 };
 
@@ -168,21 +164,9 @@ export default function App() {
       setSyncMeta(meta);
       if (!silent) toast(`Offline DB synced: ${bundle.alert_count} CDSCO alerts (${bundle.coverage_from} → ${bundle.coverage_to}).`);
     } catch {
-      let meta = await getSyncMeta();
-      if (!meta || !meta.alert_count) {
-        try {
-          const seedRes = await fetch('/offline-seed.json');
-          if (seedRes.ok) {
-            const seedBundle = await seedRes.json();
-            await saveSyncBundle(seedBundle);
-            meta = await getSyncMeta();
-          }
-        } catch {
-          // ignore if offline-seed.json unavailable
-        }
-      }
-      setSyncMeta(meta);
-      if (!silent) toast('Using bundled offline CDSCO ledger in IndexedDB.', 'warn');
+      const existing = await getSyncMeta();
+      setSyncMeta(existing);
+      if (!silent) toast('Unable to reach server — using cached offline ledger.', 'warn');
     }
   }, [toast]);
 
@@ -326,8 +310,12 @@ export default function App() {
     >
       {/* CONSUMER */}
       {page === 'overview' && user.role === 'consumer' && (
-        <ConsumerOverview dash={dash} syncMeta={syncMeta} onNavigate={setPage} onOpenScan={() => setScannerOpen(true)} onQuickVerify={handleVerify} />
+        <ConsumerOverview dash={dash} onNavigate={setPage} onOpenScan={() => setScannerOpen(true)} onQuickVerify={handleVerify} />
       )}
+      {page === 'basket' && user.role === 'consumer' && (
+        <ConsumerBasketPage onQuickVerify={handleVerify} toast={toast} />
+      )}
+      {page === 'care' && user.role === 'consumer' && <ConsumerCarePage toast={toast} />}
       {page === 'verify' && (
         <ConsumerVerifyPage
           result={verifyResult}
@@ -358,29 +346,25 @@ export default function App() {
       {page === 'safety' && <SafetyGuidancePage />}
 
       {/* RETAILER */}
-      {page === 'overview' && user.role === 'retailer' && <RetailerOverview dash={dash} onNavigate={setPage} />}
-      {page === 'inventory' && <RetailerInventoryPage inventory={inventory} batches={batches} onRefresh={() => loadRoleData(user)} toast={toast} />}
-      {page === 'transactions' && <RetailerTransactionsPage transactions={transactions} />}
+      {page === 'overview' && user.role === 'retailer' && <RetailerOverview dash={dash} inventory={inventory} onNavigate={setPage} />}
 
       {/* WHOLESALER */}
-      {page === 'overview' && user.role === 'wholesaler' && <WholesalerOverview dash={dash} onNavigate={setPage} />}
+      {page === 'overview' && user.role === 'wholesaler' && <WholesalerOverview dash={dash} shipments={shipments} onNavigate={setPage} />}
+      {page === 'overview' && user.role === 'admin' && <AdminOverview dash={dash} onNavigate={setPage} />}
       {page === 'shipments' && <WholesalerShipmentsPage shipments={shipments} batches={batches} partners={partners} onRefresh={() => loadRoleData(user)} toast={toast} />}
       {page === 'rfid' && <RfidSimulationPage tags={rfidTags} shipments={shipments} onRefresh={() => loadRoleData(user)} toast={toast} />}
+      {page === 'stock' && user.role === 'wholesaler' && <WholesalerStockPage batches={batches} />}
+      {page === 'partners' && user.role === 'wholesaler' && <WholesalerPartnersPage partners={partners} />}
 
       {/* SHARED QUALITY & RECALLS */}
-      {page === 'quality' && <QualityAndRecallsPage alerts={alerts} recalls={recalls} reports={reports} quarantineLogs={user.role === 'retailer' ? quarantineLogs : null} />}
+      {page === 'quality' && <QualityAndRecallsPage alerts={alerts} recalls={recalls.filter((recall) => recall.status === 'active')} reports={reports} />}
 
       {/* MANUFACTURER */}
-      {page === 'overview' && user.role === 'manufacturer' && <ManufacturerOverview dash={dash} onNavigate={setPage} />}
+      {page === 'overview' && user.role === 'manufacturer' && <ManufacturerOverview dash={dash} batches={batches} reports={reports} onNavigate={setPage} />}
       {page === 'products' && <ManufacturerProductsPage medicines={medicines} batches={batches} onRefresh={() => loadRoleData(user)} toast={toast} />}
-      {page === 'qr' && <ManufacturerQrPage batches={batches} toast={toast} />}
-      {page === 'complaints' && user.role === 'manufacturer' && <ManufacturerComplaintsPage complaints={complaints} onRefresh={() => loadRoleData(user)} toast={toast} />}
-
-      {/* ADMIN */}
-      {page === 'overview' && user.role === 'admin' && <AdminOverview dash={dash} onNavigate={setPage} />}
-      {page === 'cdsco' && <AdminCdscoPage alerts={alerts} onRefresh={() => loadRoleData(user)} toast={toast} />}
-      {page === 'users' && <AdminUsersPage users={adminUsers} partners={partners} onRefresh={() => loadRoleData(user)} toast={toast} />}
-      {page === 'audit' && <AdminAuditAndSyncPage auditLogs={auditLogs} suspicious={suspicious} syncMeta={syncMeta} onSync={() => syncOfflineDataset(false)} toast={toast} />}
+      {page === 'reports' && user.role === 'manufacturer' && <ManufacturerLabReportsPage batches={batches} reports={reports} alerts={alerts} onRefresh={() => loadRoleData(user)} toast={toast} />}
+      {page === 'recalls' && user.role === 'admin' && <AdminRecallReviewPage recalls={recalls} onRefresh={() => loadRoleData(user)} toast={toast} />}
+      {page === 'complaints' && user.role === 'admin' && <AdminComplaintReviewPage complaints={complaints} onRefresh={() => loadRoleData(user)} toast={toast} />}
 
       {scannerOpen && <ScannerModal onClose={() => setScannerOpen(false)} onVerify={handleVerify} />}
       <Toast message={toastState.message} tone={toastState.tone} onClose={() => setToastState({ message: '', tone: 'success' })} />
