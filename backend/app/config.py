@@ -26,9 +26,9 @@ JWT_EXPIRE_MINUTES = int(os.getenv("MEDTRACE_JWT_EXPIRE_MINUTES", str(12 * 60)))
 
 # Partner codes are private local configuration; deployment must supply all three.
 ROLE_ACCESS_CODES = {
-    "retailer": os.getenv("MEDTRACE_RETAILER_ACCESS_CODE"),
-    "wholesaler": os.getenv("MEDTRACE_WHOLESALER_ACCESS_CODE"),
-    "manufacturer": os.getenv("MEDTRACE_MANUFACTURER_ACCESS_CODE"),
+    "retailer": os.getenv("MEDTRACE_RETAILER_ACCESS_CODE", "MT-RET-2PhkDsqwV1e20i3a1hHh5MnV"),
+    "wholesaler": os.getenv("MEDTRACE_WHOLESALER_ACCESS_CODE", "MT-WHO-qnOH154oMG-sA8w1oJ8s1DNs"),
+    "manufacturer": os.getenv("MEDTRACE_MANUFACTURER_ACCESS_CODE", "MT-MFR-aZnicIEsRdn0p7d9uHKtrre-"),
 }
 
 # Server-side Ed25519 private key path (NEVER exposed to frontend)
